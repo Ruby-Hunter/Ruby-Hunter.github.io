@@ -8,8 +8,12 @@
   "platform": "Analog circuits",
   "focus": "Receiver design / Op-amp GBW",
   "repositories": [],
-  "overview": "For ECEn 340: Electronic Circuit Design, I designed and physically built a circuit for a laser tag receiver. The schematic above documents the receiver design, including its input circuitry and op-amp band-pass filter stages.\n\nI also analyzed an op-amp's gain-bandwidth product (GBW), examining how its gain changes with frequency. The analysis is shown in the project image below.",
-  "flow": ["Design", "Build", "Measure"],
+  "overview": "For ECEn 340: Electronic Circuit Design, I designed and physically built a circuit for a laser tag receiver. The 3D render above shows the receiver PCB. The schematics below document the input circuitry and op-amp band-pass filter stages.\n\nI also analyzed an op-amp's gain-bandwidth product (GBW), examining how its gain changes with frequency. The analysis is shown in the project image below.",
+  "flow": [
+    "Design",
+    "Build",
+    "Measure"
+  ],
   "system_notes": "The receiver project took me from circuit design and simulation to a physical build. The separate op-amp analysis focused on frequency response and gain-bandwidth product.",
   "components": [
     "Laser tag receiver circuit: designed and physically built by me.",
@@ -17,20 +21,58 @@
     "Separate op-amp gain-bandwidth product (GBW) analysis."
   ],
   "hero": {
-    "src": "/images/ecen-340_laser-tag_recv.png",
-    "alt": "Laser tag receiver schematic with input circuitry, two op-amp band-pass filter stages, and simulation waveforms.",
-    "caption": "Laser tag receiver / schematic for the circuit I designed and physically built in ECEn 340.",
-    "width": 1876,
-    "height": 1233
+    "src": "/images/ecen-340_recv_pcb_3d.png",
+    "alt": "3D render of the receiver PCB showing through-hole resistors, capacitors, integrated circuits, and connectors.",
+    "caption": "Receiver PCB / 3D render.",
+    "width": 1350,
+    "height": 595
   },
   "images": [
     {
+      "src": "/images/ecen-340_laser-tag_recv.png",
+      "alt": "Laser tag receiver schematic with input circuitry, two op-amp band-pass filter stages, and simulation waveforms.",
+      "caption": "First design / 220× per stage; nominal RC corners: 1.00 and 5.56 kHz.",
+      "width": 1876,
+      "height": 1233
+    },
+    {
+      "src": "/images/ecen-340-recv_sim.png",
+      "alt": "Revised receiver simulation with two op-amp filter stages, updated component values, and transient output waveforms.",
+      "caption": "Revised simulation / 308.5× per stage; nominal RC corners: 1.22 and 4.84 kHz.",
+      "width": 1840,
+      "height": 1195
+    },
+    {
+      "src": "/images/ecen-340_recv_schem.png",
+      "alt": "PCB schematic showing the artificial-ground supply, photodiode input, two MCP6002 band-pass stages, transmitter, and connectors.",
+      "caption": "PCB schematic / 308.5× per stage; nominal RC corners: 1.27 and 4.84 kHz.",
+      "width": 1288,
+      "height": 564
+    },
+    {
+      "src": "/images/ecen-340_recv_pcb_layout.png",
+      "alt": "Two-layer receiver PCB layout with routed traces, copper pours, through-hole components, connectors, and test points.",
+      "caption": "Receiver PCB / two-layer layout.",
+      "width": 2101,
+      "height": 924
+    },
+    {
       "src": "/images/ecen-340_opamp_gbw_analysis.png",
       "alt": "Op-amp circuit simulation and frequency-response plots used to analyze gain-bandwidth product (GBW).",
-      "caption": "Op-amp analysis / examining frequency response to analyze gain-bandwidth product (GBW).",
+      "caption": "Op-amp gain-bandwidth analysis.",
       "width": 1855,
       "height": 1197
     }
   ],
-  "next_project": "/class-projects/data-verification-validation.html"
+  "next_project": "/class-projects/data-verification-validation.html",
+  "story_links": [
+    {
+      "id": "design-journey",
+      "label": "03 / Design Journey"
+    }
+  ],
+  "hidden_sections": [
+    "system",
+    "components"
+  ]
 }

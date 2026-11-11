@@ -1,0 +1,39 @@
+{
+  "number": "04",
+  "title": "BMS Software",
+  "summary": "Safety-critical software for a distributed BMS with one board per battery, running on STM32G474 with FreeRTOS for BYU Racing’s Formula SAE car.",
+  "area": "Embedded software",
+  "platform": "STM32G474RE / FreeRTOS",
+  "focus": "Distributed BMS / isoSPI / CAN",
+  "status": "In development",
+  "repositories": [
+    {
+      "label": "BMS firmware",
+      "url": "https://github.com/BYU-Racing/BMS_2027"
+    }
+  ],
+  "overview": "I am developing custom battery management system (BMS) software for BYU Racing’s Formula SAE car. We use a distributed architecture with one BMS board per battery, and our software runs on the STM32G474RE with FreeRTOS.\n\nOur design uses isoSPI in addition to CAN, SPI, and QUADSPI. A USB connection is used to program the MCU, and I2C provides communication with the BMS ICs. My work focuses on the distributed BMS firmware and integrating these interfaces with the battery hardware.\n\nThe BMS software is safety-critical for the car. Reliable battery monitoring and fault handling are essential to protecting the battery system and supporting safe vehicle operation.",
+  "flow": [
+    "One BMS board per battery",
+    "STM32G474RE / FreeRTOS",
+    "Battery and vehicle interfaces"
+  ],
+  "system_notes": "The firmware is being developed around safety, reliability, and adherence to the FSAE ruleset. Each battery has its own BMS board within the distributed architecture. Its interfaces include CAN, isoSPI, SPI, and QUADSPI, plus USB for programming the MCU and I2C for communication with the BMS ICs.",
+  "components": [
+    "Distributed BMS architecture with one board per battery.",
+    "STM32G474RE microcontroller running our software with FreeRTOS.",
+    "CAN, isoSPI, SPI, and QUADSPI communication interfaces.",
+    "USB connection for programming the MCU.",
+    "I2C communication with the BMS ICs.",
+    "Additional UART5 and digital output assignments shown in the pinout."
+  ],
+  "hero": {
+    "src": "/images/project-bms-pinout.png",
+    "alt": "STM32G474RETx pinout for a board in the distributed BMS, with CAN, SPI, I2C, UART, USB, Quad-SPI, and digital output assignments.",
+    "caption": "BMS STM32G474RE pin assignment.",
+    "width": 928,
+    "height": 918
+  },
+  "images": [],
+  "next_project": "/projects/inverter.html"
+}

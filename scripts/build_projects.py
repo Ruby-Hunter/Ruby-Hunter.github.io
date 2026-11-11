@@ -66,6 +66,22 @@ def system_outline(project):
 
 
 def render_project(project, story, template):
+    hidden_sections = set(project.get("hidden_sections", []))
+    section_numbers = {"overview": "01"}
+    for section in ("system", "components", "gallery"):
+        if section not in hidden_sections:
+            section_numbers[section] = f"{len(section_numbers) + 1:02d}"
+    optional_sections = {}
+    for section, label in (("system", "System outline"), ("components", "Components")):
+        visible = section not in hidden_sections
+        optional_sections[section + "_link"] = (
+            f'        <a href="#{section}">{section_numbers[section]} / {label}</a>' if visible else ""
+        )
+        fragment = Template((ROOT / "templates" / (section + "-section.html")).read_text(encoding="utf-8"))
+        optional_sections[section + "_section"] = fragment.substitute(
+            system=system_outline(project),
+            components="\n".join(f"<li>{escape(item)}</li>" for item in project["components"]),
+        ) if visible else ""
     fields = ("area", "platform", "focus", "course", "role", "year", "status")
     metadata = []
     for field in fields:
@@ -76,7 +92,7 @@ def render_project(project, story, template):
     if images:
         figures = "\n".join(image_figure(image) for image in images)
         gallery = f'''<section id="gallery">
-          <p class="eyebrow">04 / PROJECT IMAGES</p><h2>A closer look</h2>
+          <p class="eyebrow">{section_numbers['gallery']} / PROJECT IMAGES</p><h2>A closer look</h2>
           <div class="project-gallery">{figures}</div>
         </section>'''
     next_project = ""
@@ -84,6 +100,7 @@ def render_project(project, story, template):
         url = escape(local_path(project["next_project"]))
         next_project = f'<a href="{url}">Next project <span aria-hidden="true">&#8594;</span></a>'
     return template.substitute(
+        **optional_sections,
         title=escape(project["title"]),
         summary=escape(project["summary"]),
         number=escape(str(project["number"])),
@@ -94,7 +111,11 @@ def render_project(project, story, template):
         overview=paragraphs(project["overview"]),
         system=system_outline(project),
         components="\n".join(f"<li>{escape(item)}</li>" for item in project["components"]),
-        gallery_link='<a href="#gallery">04 / Project images</a>' if images else "",
+        gallery_link=f'<a href="#gallery">{section_numbers["gallery"]} / Project images</a>' if images else "",
+        story_links="".join(
+            f'\n        <a href="#{escape(link["id"], quote=True)}">{escape(link["label"])}</a>'
+            for link in project.get("story_links", [])
+        ),
         gallery=gallery,
         story=story,
         next_project=next_project,
@@ -162,7 +183,7 @@ def build():
 
 
 def source_changes():
-    files = [TEMPLATE]
+    files = list((ROOT / "templates").glob("*.html"))
     for collection in COLLECTIONS:
         content = ROOT / "content" / collection
         files.extend(content.glob("*.json"))

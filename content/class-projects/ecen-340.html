@@ -1,1 +1,19 @@
-<!-- Coursework descriptions and images are maintained in ecen-340.json. -->
+<section id="design-journey">
+  <p class="eyebrow">03 / DESIGN JOURNEY</p>
+  <h2>Design Journey</h2>
+  <h3>First version: choosing the filters</h3>
+  <p>We aimed for a fourth-order receiver built from two second-order band-pass stages in series, with a target passband between 2 kHz and 5 kHz. I designed the passive and active high-pass and low-pass filters using common resistor and capacitor values to make the circuit easy to build. I also designed the power circuit to create an artificial ground halfway between BATT+ and BATT&minus;.</p>
+
+  <h3>Testing and revising the response</h3>
+  <p>Initial testing showed that the receiver needed more gain in the desired passband and better rejection of unwanted signals. We increased the nominal gain magnitude of each op-amp stage from 220&times; to about 308&times; and revised the filtering, which resolved the issue in our testing.</p>
+  <ul>
+    <li><strong>Stage gain:</strong> the feedback resistor increased from 220 k&ohm; to 253 k&ohm;, and the input resistor decreased from 1 k&ohm; to 820 &ohm;. The resistor ratio changed from 220 to approximately 308.5.</li>
+    <li><strong>Active filter corners:</strong> the first version used 159.2 nF input capacitors and 130 pF feedback capacitors, giving nominal high-pass and low-pass corners of approximately 1.00 kHz and 5.56 kHz. The PCB schematic uses 152.9 nF input capacitors and the same 130 pF feedback capacitors, moving those corners to approximately 1.27 kHz and 4.84 kHz.</li>
+    <li><strong>Interstage filtering:</strong> the 145 nF coupling capacitor was retained, while its shunt resistor decreased from 2 k&ohm; to 820 &ohm;.</li>
+    <li><strong>Photodiode input:</strong> the capacitor across the 2.7 k&ohm; load decreased from 22 nF to 4.7 nF, changing the isolated input RC low-pass corner from approximately 2.68 kHz to 12.54 kHz.</li>
+  </ul>
+  <p>The revised simulation uses 159.2 nF input capacitors, giving nominal active high-pass corners of approximately 1.22 kHz; the PCB schematic uses 152.9 nF values. Corner frequencies here are calculated from the individual RC pairs using f = 1 / (2&pi;RC), and stage gain magnitudes use R<sub>feedback</sub> / R<sub>input</sub>. They describe the nominal component values; loading, cascaded filters, and op-amp bandwidth also affect the complete receiver response.</p>
+
+  <h3>Moving to a two-layer PCB</h3>
+  <p>I then designed the PCB layout to conserve space and keep signal traces short while routing across two layers. I placed the supply decoupling capacitors close to the op-amp supply connections to help keep the supply rails stable relative to the artificial ground. The layout fit everything we needed while leaving room within the available board area.</p>
+</section>

@@ -36,5 +36,18 @@
     }
   ],
   "next_project": "/projects/airmo-drone-telemetry.html",
-  "repositories": []
+  "repositories": [
+    {
+      "label": "AVA-02 web app",
+      "url": "https://github.com/BYU-Racing/AVA-02"
+    },
+    {
+      "label": "AVA Sender",
+      "url": "https://github.com/BYU-Racing/AVA_Sender"
+    },
+    {
+      "label": "CAN DBC",
+      "url": "https://github.com/BYU-Racing/CAN_DBC"
+    }
+  ]
 }

@@ -37,46 +37,79 @@
       </dl>
     </header>
     <figure class="document-figure project-image">
-      <a href="../images/ecen-340_laser-tag_recv.png" aria-label="Open full-size image: Laser tag receiver schematic with input circuitry, two op-amp band-pass filter stages, and simulation waveforms.">
-        <img src="../images/ecen-340_laser-tag_recv.png" alt="Laser tag receiver schematic with input circuitry, two op-amp band-pass filter stages, and simulation waveforms." width="1876" height="1233">
+      <a href="../images/ecen-340_recv_pcb_3d.png" aria-label="Open full-size image: 3D render of the receiver PCB showing through-hole resistors, capacitors, integrated circuits, and connectors.">
+        <img src="../images/ecen-340_recv_pcb_3d.png" alt="3D render of the receiver PCB showing through-hole resistors, capacitors, integrated circuits, and connectors." width="1350" height="595">
       </a>
-      <figcaption>Laser tag receiver / schematic for the circuit I designed and physically built in ECEn 340.</figcaption>
+      <figcaption>Receiver PCB / 3D render.</figcaption>
     </figure>
     <div class="document-body">
       <nav class="document-nav" aria-label="On this page">
         <a href="#overview">01 / Overview</a>
-        <a href="#system">02 / System outline</a>
-        <a href="#components">03 / Components</a>
-        <a href="#gallery">04 / Project images</a>
+
+
+        <a href="#gallery">02 / Project images</a>
+        <a href="#design-journey">03 / Design Journey</a>
       </nav>
       <div class="document-sections">
         <section id="overview">
           <p class="eyebrow">01 / OVERVIEW</p><h2>The project</h2>
-          <p>For ECEn 340: Electronic Circuit Design, I designed and physically built a circuit for a laser tag receiver. The schematic above documents the receiver design, including its input circuitry and op-amp band-pass filter stages.</p>
+          <p>For ECEn 340: Electronic Circuit Design, I designed and physically built a circuit for a laser tag receiver. The 3D render above shows the receiver PCB. The schematics below document the input circuitry and op-amp band-pass filter stages.</p>
 <p>I also analyzed an op-amp&#x27;s gain-bandwidth product (GBW), examining how its gain changes with frequency. The analysis is shown in the project image below.</p>
         </section>
-        <section id="system">
-          <p class="eyebrow">02 / SYSTEM OUTLINE</p><h2>How it connects</h2>
-          <div class="architecture-flow" aria-label="Conceptual system flow"><span>Design</span><i aria-hidden="true">&#8594;</i><span>Build</span><i aria-hidden="true">&#8594;</i><span>Measure</span></div><p>The receiver project took me from circuit design and simulation to a physical build. The separate op-amp analysis focused on frequency response and gain-bandwidth product.</p>
-        </section>
-        <section id="components">
-          <p class="eyebrow">03 / COMPONENTS</p><h2>Hardware &amp; software</h2>
-          <ul>
-            <li>Laser tag receiver circuit: designed and physically built by me.</li>
-<li>Op-amp band-pass filter stages in the receiver design.</li>
-<li>Separate op-amp gain-bandwidth product (GBW) analysis.</li>
-          </ul>
-        </section>
+
+
         <section id="gallery">
-          <p class="eyebrow">04 / PROJECT IMAGES</p><h2>A closer look</h2>
+          <p class="eyebrow">02 / PROJECT IMAGES</p><h2>A closer look</h2>
           <div class="project-gallery"><figure class="document-figure project-image">
+      <a href="../images/ecen-340_laser-tag_recv.png" aria-label="Open full-size image: Laser tag receiver schematic with input circuitry, two op-amp band-pass filter stages, and simulation waveforms.">
+        <img src="../images/ecen-340_laser-tag_recv.png" alt="Laser tag receiver schematic with input circuitry, two op-amp band-pass filter stages, and simulation waveforms." width="1876" height="1233" loading="lazy">
+      </a>
+      <figcaption>First design / 220× per stage; nominal RC corners: 1.00 and 5.56 kHz.</figcaption>
+    </figure>
+<figure class="document-figure project-image">
+      <a href="../images/ecen-340-recv_sim.png" aria-label="Open full-size image: Revised receiver simulation with two op-amp filter stages, updated component values, and transient output waveforms.">
+        <img src="../images/ecen-340-recv_sim.png" alt="Revised receiver simulation with two op-amp filter stages, updated component values, and transient output waveforms." width="1840" height="1195" loading="lazy">
+      </a>
+      <figcaption>Revised simulation / 308.5× per stage; nominal RC corners: 1.22 and 4.84 kHz.</figcaption>
+    </figure>
+<figure class="document-figure project-image">
+      <a href="../images/ecen-340_recv_schem.png" aria-label="Open full-size image: PCB schematic showing the artificial-ground supply, photodiode input, two MCP6002 band-pass stages, transmitter, and connectors.">
+        <img src="../images/ecen-340_recv_schem.png" alt="PCB schematic showing the artificial-ground supply, photodiode input, two MCP6002 band-pass stages, transmitter, and connectors." width="1288" height="564" loading="lazy">
+      </a>
+      <figcaption>PCB schematic / 308.5× per stage; nominal RC corners: 1.27 and 4.84 kHz.</figcaption>
+    </figure>
+<figure class="document-figure project-image">
+      <a href="../images/ecen-340_recv_pcb_layout.png" aria-label="Open full-size image: Two-layer receiver PCB layout with routed traces, copper pours, through-hole components, connectors, and test points.">
+        <img src="../images/ecen-340_recv_pcb_layout.png" alt="Two-layer receiver PCB layout with routed traces, copper pours, through-hole components, connectors, and test points." width="2101" height="924" loading="lazy">
+      </a>
+      <figcaption>Receiver PCB / two-layer layout.</figcaption>
+    </figure>
+<figure class="document-figure project-image">
       <a href="../images/ecen-340_opamp_gbw_analysis.png" aria-label="Open full-size image: Op-amp circuit simulation and frequency-response plots used to analyze gain-bandwidth product (GBW).">
         <img src="../images/ecen-340_opamp_gbw_analysis.png" alt="Op-amp circuit simulation and frequency-response plots used to analyze gain-bandwidth product (GBW)." width="1855" height="1197" loading="lazy">
       </a>
-      <figcaption>Op-amp analysis / examining frequency response to analyze gain-bandwidth product (GBW).</figcaption>
+      <figcaption>Op-amp gain-bandwidth analysis.</figcaption>
     </figure></div>
         </section>
-        <!-- Coursework descriptions and images are maintained in ecen-340.json. -->
+        <section id="design-journey">
+  <p class="eyebrow">03 / DESIGN JOURNEY</p>
+  <h2>Design Journey</h2>
+  <h3>First version: choosing the filters</h3>
+  <p>We aimed for a fourth-order receiver built from two second-order band-pass stages in series, with a target passband between 2 kHz and 5 kHz. I designed the passive and active high-pass and low-pass filters using common resistor and capacitor values to make the circuit easy to build. I also designed the power circuit to create an artificial ground halfway between BATT+ and BATT&minus;.</p>
+
+  <h3>Testing and revising the response</h3>
+  <p>Initial testing showed that the receiver needed more gain in the desired passband and better rejection of unwanted signals. We increased the nominal gain magnitude of each op-amp stage from 220&times; to about 308&times; and revised the filtering, which resolved the issue in our testing.</p>
+  <ul>
+    <li><strong>Stage gain:</strong> the feedback resistor increased from 220 k&ohm; to 253 k&ohm;, and the input resistor decreased from 1 k&ohm; to 820 &ohm;. The resistor ratio changed from 220 to approximately 308.5.</li>
+    <li><strong>Active filter corners:</strong> the first version used 159.2 nF input capacitors and 130 pF feedback capacitors, giving nominal high-pass and low-pass corners of approximately 1.00 kHz and 5.56 kHz. The PCB schematic uses 152.9 nF input capacitors and the same 130 pF feedback capacitors, moving those corners to approximately 1.27 kHz and 4.84 kHz.</li>
+    <li><strong>Interstage filtering:</strong> the 145 nF coupling capacitor was retained, while its shunt resistor decreased from 2 k&ohm; to 820 &ohm;.</li>
+    <li><strong>Photodiode input:</strong> the capacitor across the 2.7 k&ohm; load decreased from 22 nF to 4.7 nF, changing the isolated input RC low-pass corner from approximately 2.68 kHz to 12.54 kHz.</li>
+  </ul>
+  <p>The revised simulation uses 159.2 nF input capacitors, giving nominal active high-pass corners of approximately 1.22 kHz; the PCB schematic uses 152.9 nF values. Corner frequencies here are calculated from the individual RC pairs using f = 1 / (2&pi;RC), and stage gain magnitudes use R<sub>feedback</sub> / R<sub>input</sub>. They describe the nominal component values; loading, cascaded filters, and op-amp bandwidth also affect the complete receiver response.</p>
+
+  <h3>Moving to a two-layer PCB</h3>
+  <p>I then designed the PCB layout to conserve space and keep signal traces short while routing across two layers. I placed the supply decoupling capacitors close to the op-amp supply connections to help keep the supply rails stable relative to the artificial ground. The layout fit everything we needed while leaving room within the available board area.</p>
+</section>
 
         <div class="project-pagination">
           <a href="../index.html#class-projects"><span aria-hidden="true">&#8592;</span> Class projects</a>
