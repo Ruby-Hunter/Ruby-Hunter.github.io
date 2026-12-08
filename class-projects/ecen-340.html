@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A laser tag receiver circuit I designed and physically built, plus op-amp gain-bandwidth analysis for ECEn 340.">
+  <meta name="description" content="Design and bench verification of a laser tag receiver and LED transmitter, from ngspice simulation and breadboard prototyping to a two-layer PCB.">
   <meta name="theme-color" content="#101416">
   <title>Electronic Circuit Design | Blake Hill</title>
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
@@ -27,88 +27,172 @@
     <header class="document-header">
       <p class="eyebrow">PROJECT 06 / ELECTRONIC CIRCUIT DESIGN</p>
       <h1>Electronic Circuit Design</h1>
-      <p class="document-lead">A laser tag receiver circuit I designed and physically built, plus op-amp gain-bandwidth analysis for ECEn 340.</p>
+      <p class="document-lead">Design and bench verification of a laser tag receiver and LED transmitter, from ngspice simulation and breadboard prototyping to a two-layer PCB.</p>
       
       <dl class="project-metadata">
         <div><dt>AREA</dt><dd>Electronic circuit design</dd></div>
 <div><dt>PLATFORM</dt><dd>Analog circuits</dd></div>
-<div><dt>FOCUS</dt><dd>Receiver design / Op-amp GBW</dd></div>
+<div><dt>FOCUS</dt><dd>Active filters / PCB design / bench testing</dd></div>
 <div><dt>COURSE</dt><dd>ECEn 340</dd></div>
       </dl>
     </header>
     <figure class="document-figure project-image">
-      <a href="../images/ecen-340_recv_pcb_3d.png" aria-label="Open full-size image: 3D render of the receiver PCB showing through-hole resistors, capacitors, integrated circuits, and connectors.">
-        <img src="../images/ecen-340_recv_pcb_3d.png" alt="3D render of the receiver PCB showing through-hole resistors, capacitors, integrated circuits, and connectors." width="1350" height="595">
+      <a href="../images/ecen-340/board-3d-revised.png" aria-label="Open full-size image: 3D CAD render of the revised laser tag PCB with the MCP6002, LED driver, and through-hole components.">
+        <img src="../images/ecen-340/board-3d-revised.png" alt="3D CAD render of the revised laser tag PCB with the MCP6002, LED driver, and through-hole components." width="2163" height="931">
       </a>
-      <figcaption>Receiver PCB / 3D render.</figcaption>
+      <figcaption>Revised laser tag PCB in the 3D viewer.</figcaption>
     </figure>
     <div class="document-body">
       <nav class="document-nav" aria-label="On this page">
         <a href="#overview">01 / Overview</a>
+        <a href="#contributions">02 / Contributions</a>
 
 
-        <a href="#gallery">02 / Project images</a>
-        <a href="#design-journey">03 / Design Journey</a>
+        
+        <a href="#op-amp-gbw">03 / Op-amp bandwidth</a>
+        <a href="#receiver-simulation">04 / Simulation and breadboard</a>
+        <a href="#pcb-schematic">05 / PCB schematic</a>
+        <a href="#pcb-layout">06 / PCB layout and 3D</a>
+        <a href="#bench-test">07 / Bench testing</a>
       </nav>
       <div class="document-sections">
         <section id="overview">
           <p class="eyebrow">01 / OVERVIEW</p><h2>The project</h2>
-          <p>For ECEn 340: Electronic Circuit Design, I designed and physically built a circuit for a laser tag receiver. The 3D render above shows the receiver PCB. The schematics below document the input circuitry and op-amp band-pass filter stages.</p>
-<p>I also analyzed an op-amp&#x27;s gain-bandwidth product (GBW), examining how its gain changes with frequency. The analysis is shown in the project image below.</p>
+          <p>The laser tag receiver converts modulated light into an electrical signal using a photodiode and four filters. A companion LED driver supplies the transmitter on the same two-layer board.</p>
+        </section>
+        <section id="contributions">
+          <p class="eyebrow">02 / CONTRIBUTIONS</p><h2>Contributions</h2>
+          <ul>
+<li>Designed both the receiver and LED transmitter circuits. Simulated the receiver filters in ngspice and tested a breadboard prototype.</li>
+<li>Drew the complete schematic, routed the two-layer PCB, and assembled the first board.</li>
+<li>Corrected the LED-driver return path and current-setting resistor after testing, then verified the revised receiver and captured the transmitter spectrum.</li>
+</ul>
         </section>
 
 
-        <section id="gallery">
-          <p class="eyebrow">02 / PROJECT IMAGES</p><h2>A closer look</h2>
-          <div class="project-gallery"><figure class="document-figure project-image">
-      <a href="../images/ecen-340_laser-tag_recv.png" aria-label="Open full-size image: Laser tag receiver schematic with input circuitry, two op-amp band-pass filter stages, and simulation waveforms.">
-        <img src="../images/ecen-340_laser-tag_recv.png" alt="Laser tag receiver schematic with input circuitry, two op-amp band-pass filter stages, and simulation waveforms." width="1876" height="1233" loading="lazy">
-      </a>
-      <figcaption>First design / 220× per stage; nominal RC corners: 1.00 and 5.56 kHz.</figcaption>
-    </figure>
-<figure class="document-figure project-image">
-      <a href="../images/ecen-340-recv_sim.png" aria-label="Open full-size image: Revised receiver simulation with two op-amp filter stages, updated component values, and transient output waveforms.">
-        <img src="../images/ecen-340-recv_sim.png" alt="Revised receiver simulation with two op-amp filter stages, updated component values, and transient output waveforms." width="1840" height="1195" loading="lazy">
-      </a>
-      <figcaption>Revised simulation / 308.5× per stage; nominal RC corners: 1.22 and 4.84 kHz.</figcaption>
-    </figure>
-<figure class="document-figure project-image">
-      <a href="../images/ecen-340_recv_schem.png" aria-label="Open full-size image: PCB schematic showing the artificial-ground supply, photodiode input, two MCP6002 band-pass stages, transmitter, and connectors.">
-        <img src="../images/ecen-340_recv_schem.png" alt="PCB schematic showing the artificial-ground supply, photodiode input, two MCP6002 band-pass stages, transmitter, and connectors." width="1288" height="564" loading="lazy">
-      </a>
-      <figcaption>PCB schematic / 308.5× per stage; nominal RC corners: 1.27 and 4.84 kHz.</figcaption>
-    </figure>
-<figure class="document-figure project-image">
-      <a href="../images/ecen-340_recv_pcb_layout.png" aria-label="Open full-size image: Two-layer receiver PCB layout with routed traces, copper pours, through-hole components, connectors, and test points.">
-        <img src="../images/ecen-340_recv_pcb_layout.png" alt="Two-layer receiver PCB layout with routed traces, copper pours, through-hole components, connectors, and test points." width="2101" height="924" loading="lazy">
-      </a>
-      <figcaption>Receiver PCB / two-layer layout.</figcaption>
-    </figure>
-<figure class="document-figure project-image">
-      <a href="../images/ecen-340_opamp_gbw_analysis.png" aria-label="Open full-size image: Op-amp circuit simulation and frequency-response plots used to analyze gain-bandwidth product (GBW).">
-        <img src="../images/ecen-340_opamp_gbw_analysis.png" alt="Op-amp circuit simulation and frequency-response plots used to analyze gain-bandwidth product (GBW)." width="1855" height="1197" loading="lazy">
-      </a>
-      <figcaption>Op-amp gain-bandwidth analysis.</figcaption>
-    </figure></div>
-        </section>
-        <section id="design-journey">
-  <p class="eyebrow">03 / DESIGN JOURNEY</p>
-  <h2>Design Journey</h2>
-  <h3>First version: choosing the filters</h3>
-  <p>We aimed for a fourth-order receiver built from two second-order band-pass stages in series, with a target passband between 2 kHz and 5 kHz. I designed the passive and active high-pass and low-pass filters using common resistor and capacitor values to make the circuit easy to build. I also designed the power circuit to create an artificial ground halfway between BATT+ and BATT&minus;.</p>
+        
+        <section id="op-amp-gbw" class="course-artifact">
+  <p class="eyebrow">03 / OP-AMP BANDWIDTH</p>
+  <h2>Estimating gain-bandwidth product</h2>
+  <p><strong>Problem.</strong> The receiver required high gain at kilohertz frequencies, where the op amp's finite bandwidth limits closed-loop gain.</p>
+  <p><strong>Contribution.</strong> Configured an inverting amplifier in ngspice with a 1 k&ohm; input resistor and a 10 k&ohm; feedback resistor. An AC sweep identified where the gain dropped from 20 dB to 17 dB. The stage's noise gain of 11 was used to estimate the gain-bandwidth product (GBW).</p>
+  <p><strong>Result.</strong> The plot puts the &minus;3 dB point near 83 kHz. Multiplying by 11 gives a simulated GBW of approximately <strong>0.91 MHz</strong>. Microchip lists <strong>1.0 MHz typical</strong> for the MCP6002 used on the receiver PCB. <a href="https://www.microchip.com/en-us/product/MCP6002">Microchip MCP6002 specifications</a></p>
+  <figure class="document-figure project-image">
+    <a href="../images/ecen-340/op-amp-gbw.png"><img src="../images/ecen-340/op-amp-gbw.png" width="1855" height="1197" loading="lazy" alt="Inverting op-amp circuit and AC plot with a 20 dB plateau rolling off toward unity gain near 1 MHz."></a>
+    <figcaption>Figure 1. Inverting-stage AC sweep. The response falls to about 17 dB near 83 kHz.</figcaption>
+  </figure>
+  <p><strong>Skill demonstrated.</strong> Setting up an AC sweep and extracting an op-amp bandwidth estimate from a closed-loop measurement in simulation.</p>
+</section>
 
-  <h3>Testing and revising the response</h3>
-  <p>Initial testing showed that the receiver needed more gain in the desired passband and better rejection of unwanted signals. We increased the nominal gain magnitude of each op-amp stage from 220&times; to about 308&times; and revised the filtering, which resolved the issue in our testing.</p>
-  <ul>
-    <li><strong>Stage gain:</strong> the feedback resistor increased from 220 k&ohm; to 253 k&ohm;, and the input resistor decreased from 1 k&ohm; to 820 &ohm;. The resistor ratio changed from 220 to approximately 308.5.</li>
-    <li><strong>Active filter corners:</strong> the first version used 159.2 nF input capacitors and 130 pF feedback capacitors, giving nominal high-pass and low-pass corners of approximately 1.00 kHz and 5.56 kHz. The PCB schematic uses 152.9 nF input capacitors and the same 130 pF feedback capacitors, moving those corners to approximately 1.27 kHz and 4.84 kHz.</li>
-    <li><strong>Interstage filtering:</strong> the 145 nF coupling capacitor was retained, while its shunt resistor decreased from 2 k&ohm; to 820 &ohm;.</li>
-    <li><strong>Photodiode input:</strong> the capacitor across the 2.7 k&ohm; load decreased from 22 nF to 4.7 nF, changing the isolated input RC low-pass corner from approximately 2.68 kHz to 12.54 kHz.</li>
-  </ul>
-  <p>The revised simulation uses 159.2 nF input capacitors, giving nominal active high-pass corners of approximately 1.22 kHz; the PCB schematic uses 152.9 nF values. Corner frequencies here are calculated from the individual RC pairs using f = 1 / (2&pi;RC), and stage gain magnitudes use R<sub>feedback</sub> / R<sub>input</sub>. They describe the nominal component values; loading, cascaded filters, and op-amp bandwidth also affect the complete receiver response.</p>
+<section id="receiver-simulation" class="course-artifact">
+  <p class="eyebrow">04 / SIMULATION AND BREADBOARD</p>
+  <h2>Designing and prototyping the receiver filters</h2>
+  <p><strong>Problem.</strong> The receiver needed to amplify weak signals from the BPW34 photodiode in the 2–5 kHz band while rejecting slow changes in ambient light and high-frequency interference.</p>
+  <p><strong>Contribution.</strong> Designed the four-filter receiver in ngspice, then built and tested it on a breadboard before starting the PCB.</p>
+  <figure class="receiver-path">
+    <figcaption>Receiver signal path</figcaption>
+    <ol role="list">
+      <li><strong>Photodiode</strong><small>BPW34 optical input</small></li>
+      <li><strong>Passive low-pass</strong><small>Reduces high-frequency interference</small></li>
+      <li><strong>Active band-pass 1</strong><small>First MCP6002 gain stage</small></li>
+      <li><strong>Passive high-pass</strong><small>Reduces low-frequency interference</small></li>
+      <li><strong>Active band-pass 2</strong><small>Second MCP6002 gain stage</small></li>
+    </ol>
+  </figure>
+  <p><strong>Result.</strong> The revised simulation increased nominal gain per active stage from 220&times; to about 308&times;, with individual RC corners at 1.22 and 4.84 kHz. Changing the passive low-pass capacitor from 22 nF to 4.7 nF moved its corner above the target band. The passive high-pass kept its 145 nF capacitor and used an 820 &ohm; resistor in place of 2 k&ohm;.</p>
+  <div class="project-gallery">
+    <figure class="document-figure project-image">
+      <a href="../images/ecen-340/simulation-original.png"><img src="../images/ecen-340/simulation-original.png" width="1876" height="1233" loading="lazy" alt="Initial receiver simulation with two 220-times inverting filters, photodiode model, and transient output."></a>
+      <figcaption>Figure 2. Initial filter simulation with 220&times; nominal gain per stage.</figcaption>
+    </figure>
+    <figure class="document-figure project-image">
+      <a href="../images/ecen-340/simulation-revised.png"><img src="../images/ecen-340/simulation-revised.png" width="1840" height="1195" loading="lazy" alt="Revised receiver simulation with two 308.5-times inverting filters, a 4.7 nanofarad photodiode shunt capacitor, and transient output."></a>
+      <figcaption>Figure 3. Revised ngspice simulation showing the passive low-pass, two active band-pass stages, and the passive high-pass between them.</figcaption>
+    </figure>
+  </div>
+  <p>At a resistor-only noise gain of roughly 309.5, the MCP6002's 1 MHz GBW would allow about 3.2 kHz of closed-loop bandwidth. The capacitors make the actual noise gain frequency-dependent. A dominant-pole calculation with the revised simulation values and interstage loading estimates <strong>8.4 dB of small-signal gain variation</strong> from Vin to rx over 2–5 kHz, versus 1.8 dB with ideal op amps. The calculated gain peaks at 90.7 dB near 2.03 kHz and falls to 82.3 dB at 5 kHz.</p>
+  <figure class="document-figure project-image">
+    <a href="../images/ecen-340/filter-flatness.svg"><img src="../images/ecen-340/filter-flatness.svg" width="720" height="404" loading="lazy" alt="Calculated 2 to 5 kilohertz small-signal gain comparison showing an 8.4 decibel span with 1 megahertz gain-bandwidth and 1.8 decibels with ideal op amps."></a>
+    <figcaption>Figure 4. Small-signal estimate using the revised simulation values. The model starts at Vin, the voltage after the photodiode input network, and ends at rx.</figcaption>
+  </figure>
+  <p><strong>Skill demonstrated.</strong> Designing active filters, calculating RC corners, and estimating the effect of finite op-amp bandwidth on cascaded gain.</p>
+</section>
 
-  <h3>Moving to a two-layer PCB</h3>
-  <p>I then designed the PCB layout to conserve space and keep signal traces short while routing across two layers. I placed the supply decoupling capacitors close to the op-amp supply connections to help keep the supply rails stable relative to the artificial ground. The layout fit everything we needed while leaving room within the available board area.</p>
+<section id="pcb-schematic" class="course-artifact">
+  <p class="eyebrow">05 / PCB SCHEMATIC</p>
+  <h2>Designing and revising the schematic</h2>
+  <p><strong>Problem.</strong> Moving from the breadboard to a PCB required a complete schematic covering the receiver, LED driver, power circuit, connectors, and test points.</p>
+  <p><strong>Contribution.</strong> Created the full board schematic and specified 152.9 nF input capacitors to set each receiver stage's high-pass RC corner at 1.27 kHz. Testing the first assembled PCB revealed that the CAT4104V and its current-setting resistor returned to the receiver's mid-supply reference. The schematic revision moved both connections to &minus;BATT and changed R8 from 1.8 k&ohm; to 1.2 k&ohm;.</p>
+  <p><strong>Result.</strong> The revised schematic gives the LED driver a battery return and keeps the receiver op amps referenced to mid-supply. <a href="https://www.onsemi.com/pdf/datasheet/cat4104-d.pdf">onsemi CAT4104 datasheet</a></p>
+  <div class="project-gallery">
+    <figure class="document-figure project-image">
+      <a href="../images/ecen-340/schematic-original.png"><img src="../images/ecen-340/schematic-original.png" width="1288" height="564" loading="lazy" alt="Original PCB schematic with CAT4104V pin 5 and the 1.8 kiloohm resistor R8 connected to the mid-supply ground net."></a>
+      <figcaption>Figure 5. Original schematic. Driver ground and the 1.8 k&ohm; R8 return to the mid-supply reference.</figcaption>
+    </figure>
+    <figure class="document-figure project-image">
+      <a href="../images/ecen-340/schematic-revised.png"><img src="../images/ecen-340/schematic-revised.png" width="1831" height="766" loading="lazy" alt="Revised PCB schematic with driver ground and the 1.2 kiloohm resistor R8 connected to battery negative."></a>
+      <figcaption>Figure 6. Revised schematic. Driver ground and the 1.2 k&ohm; R8 return to &minus;BATT.</figcaption>
+    </figure>
+  </div>
+  <p><strong>Skill demonstrated.</strong> Drawing a complete schematic and tracing a hardware problem back to the circuit connections.</p>
+</section>
+
+<section id="pcb-layout" class="course-artifact">
+  <p class="eyebrow">06 / PCB LAYOUT AND 3D</p>
+  <h2>Laying out and building the two-layer board</h2>
+  <p><strong>Problem.</strong> The board needed to fit the receiver, transmitter, connectors, and test points on two layers while keeping the MCP6002 signal paths short.</p>
+  <p><strong>Contribution.</strong> Placed the components, routed both copper layers, and positioned the decoupling capacitors close to the op-amp supply pins. The 3D inspection checked connector orientation and test point access. After assembly and testing of the first board, the layout was updated to reflect the schematic changes.</p>
+  <p><strong>Result.</strong> The revised layout routes J3 pin 5 and R8 to &minus;BATT. On the bench, the revised receiver passed all three course checks, and the transmitter showed the expected 2 kHz tone. <a href="#bench-test">See the bench results</a></p>
+  <div class="project-gallery">
+    <figure class="document-figure project-image">
+      <a href="../images/ecen-340/layout-original.png"><img src="../images/ecen-340/layout-original.png" width="2101" height="924" loading="lazy" alt="Original two-layer layout with J3 pin 5 and the return end of R8 labeled GND at the lower left."></a>
+      <figcaption>Figure 7. Original two-layer routing. The lower-left driver section shows the GND connections.</figcaption>
+    </figure>
+    <figure class="document-figure project-image">
+      <a href="../images/ecen-340/layout-revised.png"><img src="../images/ecen-340/layout-revised.png" width="1987" height="871" loading="lazy" alt="Revised two-layer layout with J3 pin 5 and the return end of R8 labeled battery negative at the lower left."></a>
+      <figcaption>Figure 8. Revised two-layer routing. J3 pin 5 and the R8 return now connect to &minus;BATT.</figcaption>
+    </figure>
+    <figure class="document-figure project-image">
+      <a href="../images/ecen-340/board-3d-original.png"><img src="../images/ecen-340/board-3d-original.png" width="1350" height="595" loading="lazy" alt="Original 3D CAD render showing component placement, connectors, and test pads."></a>
+      <figcaption>Figure 9. Original board in the 3D viewer.</figcaption>
+    </figure>
+    <figure class="document-figure project-image">
+      <a href="../images/ecen-340/board-3d-revised.png"><img src="../images/ecen-340/board-3d-revised.png" width="2163" height="931" loading="lazy" alt="Revised 3D CAD render with the LED driver at the lower left and four accessible test pads."></a>
+      <figcaption>Figure 10. Revised board in the 3D viewer.</figcaption>
+    </figure>
+  </div>
+  <p><strong>Skill demonstrated.</strong> Two-layer placement and routing, schematic-to-layout revision, and board inspection in a 3D viewer.</p>
+</section>
+
+<section id="bench-test" class="course-artifact">
+  <p class="eyebrow">07 / BENCH TESTING</p>
+  <h2>Testing the revised board</h2>
+  <p><strong>Problem.</strong> The receiver had to recover three player tones with sufficient separation from noise and similar output magnitudes. The transmitter bench check targeted 70 mA through the LED.</p>
+  <p><strong>Contribution.</strong> Bench-tested the revised board and recorded both oscilloscope captures. For the receiver test, the transmitter cycled through 1,250 Hz, 2,000 Hz, and 3,636 Hz in 56 ms intervals. The course grader calculated an FFT and excluded those tones and their harmonics to identify the largest remaining noise peak.</p>
+  <h3>Receiver test &middot; <code>r07.csv</code></h3>
+  <p><strong>Result.</strong> All three receiver checks passed. The grader reported tone magnitudes of 0.649 V at 1,250 Hz, 0.674 V at 2,000 Hz, and 0.494 V at 3,636 Hz. The largest residual noise peak was 0.117 V at about 10.0 kHz.</p>
+  <table class="course-results">
+    <caption>Receiver autograder results</caption>
+    <thead>
+      <tr><th scope="col">Check</th><th scope="col">Measured</th><th scope="col">Requirement</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Sample rate</th><td>100.0 kHz</td><td>&gt; 80 kHz</td></tr>
+      <tr><th scope="row">Weakest tone minus noise peak</th><td>0.377 V</td><td>&gt; 0.033 V</td></tr>
+      <tr><th scope="row">Tone flatness (max &minus; min) / mean</th><td>0.298 (29.8%)</td><td>&lt; 0.707 (70.7%)</td></tr>
+    </tbody>
+  </table>
+  <figure class="document-figure project-image">
+    <a href="../images/ecen-340/receiver-test.svg"><img src="../images/ecen-340/receiver-test.svg" width="640" height="340" loading="lazy" alt="Receiver FFT magnitudes with peaks near 1.25, 2.00, and 3.64 kilohertz."></a>
+    <figcaption>Figure 11. Scope FFT magnitudes from r07.csv, plotted to 5 kHz. The three main peaks are at 1.25, 2.00, and 3.64 kHz. The course grader used its own FFT for the results above.</figcaption>
+  </figure>
+  <h3>Transmitter test &middot; <code>trans07.csv</code></h3>
+  <p><strong>Result.</strong> The course grader found a 2,000 Hz peak with a magnitude of 85.3 mV. The scope export gives the signal in volts. Converting it to LED current requires the current-sense resistance or probe scaling.</p>
+  <figure class="document-figure project-image">
+    <a href="../images/ecen-340/transmitter-test.svg"><img src="../images/ecen-340/transmitter-test.svg" width="640" height="340" loading="lazy" alt="Transmitter FFT magnitudes showing the 2 kilohertz fundamental and 6 kilohertz third harmonic."></a>
+    <figcaption>Figure 12. Scope FFT magnitudes from trans07.csv. The main peak is at 2 kHz, with a third harmonic at 6 kHz.</figcaption>
+  </figure>
+  <p><strong>Skill demonstrated.</strong> Capturing and interpreting scope data, identifying tones and harmonics in an FFT, and checking measured receiver performance against numerical requirements.</p>
 </section>
 
         <div class="project-pagination">

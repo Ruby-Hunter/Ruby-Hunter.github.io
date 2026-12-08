@@ -30,7 +30,7 @@ The site also works by opening `index.html` directly in a browser.
 - `scripts/build_projects.py`: generator and optional watch mode.
 - `projects/*.html`: generated pages. Edit the source content, not these outputs.
 - `class-projects/*.html`: generated class pages. Edit their source content instead.
-- `images/project-*`: supplied project images and SVG diagrams.
+- `images/<project-slug>/`: project photos, screenshots, charts, and diagrams. The shared favicon lives directly in `images/`.
 
 ## Rebuild after changing project content
 
@@ -78,7 +78,7 @@ has its own Pages site. No GitHub API or authentication is needed for links.
 ## Add a project
 
 1. Copy `templates/project.json` to `content/projects/your-project.json`.
-2. Fill in its title, summary, overview, metadata, components, flow, and links.
+2. Fill in its title, summary, overview, metadata, components, flow, and links. Use the overview to describe the system. List individually attributable work as action-led bullets in `contributions`. This field also works for class projects.
    Optional `role`, `year`, and `status` fields appear when supplied.
 3. To add a longer engineering story, copy `templates/project-story.html` beside
    that JSON file with the same stem: `content/projects/your-project.html`.
@@ -86,8 +86,9 @@ has its own Pages site. No GitHub API or authentication is needed for links.
 5. Add a card to the homepage; update the displayed count and `next_project` links.
 
 For an image, copy the `hero` or `images` structure from an existing project.
-Include its path (`/images/project-name.png`), alt text, caption, width, and height.
-All project image filenames start with `project-`. Images preserve their aspect
+Use the same folder name as the project's JSON filename without the extension.
+Include the image path (for example, `/images/inverter/pinout.png`), alt text, caption, width, and height.
+Images preserve their aspect
 ratio, and clicking them opens the full-size version.
 
 ## Add class projects or another class

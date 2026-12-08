@@ -7,6 +7,11 @@
   "focus": "Methane data / RF telemetry / Display",
   "github_url": "",
   "overview": "Methane measurements are received by the UAV and transmitted over an RF telemetry link. The ground station receives the data and displays it for monitoring.",
+  "contributions": [
+    "Evaluated LTE for the airborne link and helped select the Digi XBee SX 868 for a direct connection to the ground station.",
+    "Compared display options and selected Grafana for its database integration and configurable dashboards.",
+    "Tested display latency and radio reliability with obstructions and at distances beyond 1 km."
+  ],
   "components": [
     "Methane measurement data as the telemetry input.",
     "UAV receiving and transmitting the measurements.",
@@ -14,7 +19,7 @@
     "Ground-station display for the received data."
   ],
   "diagram": {
-    "src": "/images/project-airmo-flow.svg",
+    "src": "/images/airmo-drone-telemetry/system-flow.svg",
     "alt": "Methane measurements enter the UAV, travel over RF telemetry, and are displayed by the ground station."
   },
   "next_project": "/projects/custom-drone-flight-control.html",

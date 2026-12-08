@@ -39,8 +39,9 @@
     <div class="document-body">
       <nav class="document-nav" aria-label="On this page">
         <a href="#overview">01 / Overview</a>
-        <a href="#system">02 / System outline</a>
-        <a href="#components">03 / Components</a>
+        <a href="#contributions">02 / Contributions</a>
+        <a href="#system">03 / System outline</a>
+        <a href="#components">04 / Components</a>
         
       </nav>
       <div class="document-sections">
@@ -48,44 +49,35 @@
           <p class="eyebrow">01 / OVERVIEW</p><h2>The project</h2>
           <p>This project develops flight control software for drone balancing and remote control, with an STM32F1 microcontroller as the embedded platform.</p>
         </section>
+        <section id="contributions">
+          <p class="eyebrow">02 / CONTRIBUTIONS</p><h2>Contributions</h2>
+          <ul>
+<li>Designed the airframe and circuitry and developed STM32F1 firmware for PID balancing and remote control.</li>
+<li>Checked PWM and I2C signals with a Saleae logic analyzer, then tested the balancing algorithm in flight.</li>
+<li>Traced unstable IMU readings to vibration and combined vibration-resistant mounts with MPU6050 low-pass filtering.</li>
+</ul>
+        </section>
         <section id="system">
-          <p class="eyebrow">02 / SYSTEM OUTLINE</p><h2>How it connects</h2>
-          <div class="architecture-flow" aria-label="Conceptual system flow"><span>Remote input</span><i aria-hidden="true">&#8594;</i><span>STM32F1 firmware</span><i aria-hidden="true">&#8594;</i><span>Flight control</span></div>
+          <p class="eyebrow">03 / SYSTEM OUTLINE</p><h2>How it connects</h2>
+          <figure class="document-figure flow-figure">
+          <img src="../images/custom-drone-flight-control/feedback-loop.svg" alt="Remote input sets the command for the STM32F1 PID controller. PWM adjusts the motors. The MPU6050 senses the resulting motion and returns filtered measurements over I2C." width="600" height="330" loading="lazy">
+          <figcaption>System overview / Custom drone flight control</figcaption>
+        </figure>
         </section>
         <section id="components">
-          <p class="eyebrow">03 / COMPONENTS</p><h2>Hardware &amp; software</h2>
+          <p class="eyebrow">04 / COMPONENTS</p><h2>Hardware &amp; software</h2>
           <ul>
-            <li>STM32F1 microcontroller as the firmware platform.</li>
+<li>STM32F1 microcontroller as the firmware platform.</li>
 <li>Flight control software for drone balancing.</li>
 <li>Remote control functionality.</li>
-          </ul>
+</ul>
         </section>
         
         <!-- Add design decisions, testing, results, and lessons learned as HTML sections here. -->
 <h2>Design decisions</h2>
-<p>
-    The goal of this project was to make a self-balancing drone. I also wanted experience
-    working with different types of sensors and with a STM32 microcontroller. As such,
-    I decided to build the drone from scratch, creating the circuitry and physical design
-    myself rather than use a Pixhawk. I had experience with SynchSM's and PID algorithms,
-    so I decided to use these for motor control and balancing rather than a Kalman filter
-    for simpler development.
-</p>
+<p>Building the circuitry and airframe from scratch provided hands-on experience with sensors and STM32 firmware. Prior experience with synchronous state machines and PID control guided the choice of balancing algorithm.</p>
 <h2>Testing and results</h2>
-<p>
-    This project took some extensive testing. I tested every single part of the system as
-    I developed it, starting with reading basic PWM outputs and I2C data with a Saleae
-    logic analyzer, to testing the balancing algorithm in-flight. 
-</p>
-<br>
-<p>
-    One of the main issues
-    I ran into was with getting accurate sensor readings. They suffered from several 
-    problems, mostly to do with vibration, causing IMU readings to go way off-course. 
-    After testing several hardware and software solutions, a good situation was found by
-    adding vibration-resistance screws and applying the MPU6050 library's software 
-    low-pass filter.
-</p>
+<p>In-flight testing exposed vibration that the earlier PWM and I2C checks had missed. Vibration-resistant mounting screws reduced the mechanical disturbance, while the MPU6050 library's low-pass filter reduced noise in the readings used for balancing.</p>
 <!-- <h2>Lessons learned</h2> -->
 
         <div class="project-pagination">

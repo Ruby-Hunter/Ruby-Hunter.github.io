@@ -122,6 +122,9 @@ h3 a span { font: 20px var(--mono); color: var(--accent); }
 .document-sections h2 { font-size: 25px; margin-bottom: 18px; }
 .document-sections p, .document-sections li { color: var(--muted); font-size: 17px; }
 .document-sections ul { padding-left: 20px; }
+.document-sections #contributions ul { margin-bottom: 0; }
+.document-sections #contributions li + li { margin-top: 8px; }
+.document-sections #contributions li::marker { color: var(--accent); }
 .architecture-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-block: 24px; font: 13px var(--mono); }
 .architecture-flow span { padding: 12px 16px; background: var(--panel); border: 1px solid var(--border); }
 .architecture-flow i { font-style: normal; color: var(--accent); }
@@ -146,6 +149,35 @@ h3 a span { font: 20px var(--mono); color: var(--accent); }
 .class-project-card .project-link { margin-top: 24px; }
 .document-sections > h2 { margin-top: 32px; }
 .document-sections p + p { margin-top: 16px; }
+.document-sections:has(> .course-artifact) > section > h2 {
+  font-size: clamp(28px, 3.2vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.course-artifact .eyebrow { font-size: 13px; }
+.course-artifact h3 { margin-block: 28px 12px; }
+.course-artifact p strong, .course-results td:nth-child(2) { color: var(--text); }
+.course-artifact p a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.course-artifact .project-gallery, .course-artifact > .document-figure { margin-block: 24px; }
+.course-artifact .project-image img { max-height: none; }
+.receiver-path { margin-block: 24px; container-type: inline-size; }
+.receiver-path figcaption { margin-bottom: 12px; font-weight: 600; }
+.receiver-path ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; list-style: none; padding: 0; margin: 0; }
+.receiver-path li { position: relative; padding: 12px; border: 1px solid var(--border); background: var(--panel); }
+.receiver-path strong, .receiver-path small { display: block; }
+.receiver-path strong { color: var(--accent); font-size: 15px; line-height: 1.3; }
+.receiver-path small { margin-top: 6px; font-size: 13px; line-height: 1.4; }
+.receiver-path li:not(:last-child)::after { content: ""; position: absolute; left: calc(100% + 5px); top: 50%; width: 9px; height: 9px; border: solid var(--accent); border-width: 1px 1px 0 0; transform: translateY(-50%) rotate(45deg); }
+@container (max-width: 640px) {
+  .receiver-path ol { grid-template-columns: 1fr; }
+  .receiver-path li:not(:last-child)::after { top: calc(100% + 3px); left: 50%; transform: translateX(-50%) rotate(135deg); }
+}
+.course-results { width: 100%; margin-block: 24px; border-collapse: collapse; color: var(--muted); }
+.course-results caption { padding-bottom: 8px; text-align: left; color: var(--text); font-weight: 600; }
+.course-results th, .course-results td { padding: 10px; border-bottom: 1px solid var(--border); text-align: left; }
+.course-results thead { background: var(--panel); color: var(--text); }
+.course-results tbody th { font-weight: 400; }
 /* Responsive layout and reduced motion. */
 @media (max-width: 1000px) {
   .container { width: calc(100% - 64px); }
@@ -188,6 +220,8 @@ h3 a span { font: 20px var(--mono); color: var(--accent); }
   .project-metadata { grid-template-columns: 1fr; gap: 20px; }
   .document-body { grid-template-columns: 1fr; gap: 30px; }
   .document-nav { flex-direction: row; flex-wrap: wrap; position: static; }
+  .course-results { table-layout: fixed; font-size: 14px; }
+  .course-results th, .course-results td { padding: 8px; overflow-wrap: anywhere; }
 }
 @media (max-width: 380px) {
   .brand-caption { display: none; }

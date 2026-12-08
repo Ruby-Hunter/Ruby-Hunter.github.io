@@ -38,93 +38,74 @@
       </dl>
     </header>
     <figure class="document-figure project-image">
-      <a href="../images/project-racing-ava.png" aria-label="Open full-size image: AVA-02 Advanced Vehicle Analytics title above a rendering of the BYU Racing Formula SAE car.">
-        <img src="../images/project-racing-ava.png" alt="AVA-02 Advanced Vehicle Analytics title above a rendering of the BYU Racing Formula SAE car." width="522" height="475">
+      <a href="../images/racing-telemetry/ava.png" aria-label="Open full-size image: AVA-02 Advanced Vehicle Analytics title above a rendering of the BYU Racing Formula SAE car.">
+        <img src="../images/racing-telemetry/ava.png" alt="AVA-02 Advanced Vehicle Analytics title above a rendering of the BYU Racing Formula SAE car." width="522" height="475">
       </a>
       <figcaption>AVA-02 / Advanced Vehicle Analytics by the BYU Racing Electronics Team</figcaption>
     </figure>
     <div class="document-body">
       <nav class="document-nav" aria-label="On this page">
         <a href="#overview">01 / Overview</a>
-        <a href="#system">02 / System outline</a>
-        <a href="#components">03 / Components</a>
-        <a href="#gallery">04 / Project images</a>
+        <a href="#contributions">02 / Contributions</a>
+        <a href="#system">03 / System outline</a>
+        <a href="#components">04 / Components</a>
+        <a href="#gallery">05 / Project images</a>
       </nav>
       <div class="document-sections">
         <section id="overview">
           <p class="eyebrow">01 / OVERVIEW</p><h2>The project</h2>
           <p>Vehicle CAN data and GPS measurements feed a Raspberry Pi through a CAN HAT and GPS module. An LTE HAT streams CAN and corrected GPS data over WebSocket to the AVA web application. FastAPI handles the backend and CANDB conversion, React displays live data, and PostgreSQL stores data for later analysis.</p>
         </section>
+        <section id="contributions">
+          <p class="eyebrow">02 / CONTRIBUTIONS</p><h2>Contributions</h2>
+          <ul>
+<li>Built the FastAPI backend and deployed it on AWS EC2. Implemented decoding for saved-data analysis and exposed GPS status to the dashboard.</li>
+<li>Authored the CAN DBC definitions and wrote the Raspberry Pi telemetry application, including CAN decoding, signal-ID mapping, and most of the GPS code.</li>
+<li>Tested the complete system with the team, measuring connection reliability and CAN-to-display latency. Other team members handled systemd setup and LTE connection testing.</li>
+</ul>
+        </section>
         <section id="system">
-          <p class="eyebrow">02 / SYSTEM OUTLINE</p><h2>How it connects</h2>
+          <p class="eyebrow">03 / SYSTEM OUTLINE</p><h2>How it connects</h2>
           <figure class="document-figure flow-figure">
-          <img src="../images/project-racing-flow.svg" alt="CAN and GPS are received by a Raspberry Pi; LTE connects to FastAPI, React displays live data, PostgreSQL saves data for analysis, and an RTK base supplies GPS corrections." width="600" height="330" loading="lazy">
+          <img src="../images/racing-telemetry/system-flow.svg" alt="CAN and GPS are received by a Raspberry Pi; LTE connects to FastAPI, React displays live data, PostgreSQL saves data for analysis, and an RTK base supplies GPS corrections." width="600" height="330" loading="lazy">
           <figcaption>System overview / BYU Racing Live Telemetry &amp; Data Analysis</figcaption>
         </figure>
         </section>
         <section id="components">
-          <p class="eyebrow">03 / COMPONENTS</p><h2>Hardware &amp; software</h2>
+          <p class="eyebrow">04 / COMPONENTS</p><h2>Hardware &amp; software</h2>
           <ul>
-            <li>Raspberry Pi with LTE HAT, CAN HAT, and GPS module.</li>
+<li>Raspberry Pi with LTE HAT, CAN HAT, and GPS module.</li>
 <li>Raspberry Pi base station with GPS module for RTK GPS corrections.</li>
 <li>FastAPI backend and CANDB for data conversion.</li>
 <li>React frontend for live visualization and saved-data analysis.</li>
 <li>PostgreSQL database for data storage.</li>
 <li>Self-defined CAN IDs and CANDB file for CAN parsing on embedded and web systems.</li>
-          </ul>
+</ul>
         </section>
         <section id="gallery">
-          <p class="eyebrow">04 / PROJECT IMAGES</p><h2>A closer look</h2>
+          <p class="eyebrow">05 / PROJECT IMAGES</p><h2>A closer look</h2>
           <div class="project-gallery"><figure class="document-figure project-image">
-      <a href="../images/project-racing-block-diagram.png" aria-label="Open full-size image: Detailed BYU Racing architecture linking car CAN lines and GPS to Raspberry Pi, LTE, RTK corrections, FastAPI, React, and PostgreSQL.">
-        <img src="../images/project-racing-block-diagram.png" alt="Detailed BYU Racing architecture linking car CAN lines and GPS to Raspberry Pi, LTE, RTK corrections, FastAPI, React, and PostgreSQL." width="1357" height="681" loading="lazy">
+      <a href="../images/racing-telemetry/block-diagram.png" aria-label="Open full-size image: Detailed BYU Racing architecture linking car CAN lines and GPS to Raspberry Pi, LTE, RTK corrections, FastAPI, React, and PostgreSQL.">
+        <img src="../images/racing-telemetry/block-diagram.png" alt="Detailed BYU Racing architecture linking car CAN lines and GPS to Raspberry Pi, LTE, RTK corrections, FastAPI, React, and PostgreSQL." width="1357" height="681" loading="lazy">
       </a>
       <figcaption>Detailed telemetry architecture / onboard acquisition, RTK corrections, live data, and saved-data analysis</figcaption>
     </figure></div>
         </section>
         <!-- Add design decisions, testing, results, and lessons learned as HTML sections here. -->
 <h2>Design decisions</h2>
-<p>
-    This project started out simply as a data analytics website hosted at someone's house
-    on a Raspberry Pi. Our team wanted a more stable and accessible hosting platform for it.
-    We decided to host it on AWS EC2 for accessibility, using a Docker container to
-    run it for cross-platform compatibility between development and production.
-</p>
+<p>The analytics website originally ran on a Raspberry Pi at home. The team moved it to AWS EC2 for more reliable access and used Docker to keep development and production environments consistent.</p>
 <br>
-<p>
-    The car had previously been using LORA to transmit data from the car, but our team
-    lead wanted a direct connection to the cloud, so we decided on a RasPi 4 with an LTE
-    hat to send data to the website and a CAN hat to receive data off the car.
-</p>
+<p>To give the car a direct cloud connection, the team replaced the LoRa telemetry link with a Raspberry Pi 4, an LTE HAT for transmission, and a CAN HAT for vehicle data.</p>
 <br>
-<p>
-    To read from the CAN line and the GPS module, we had to decide between using Python
-    and C++. We decided on C++ because all the other CAN code was in C++ and it makes
-    accessing individual bits in data packets easier.
-</p>
+<p>The team chose C++ for CAN and GPS acquisition to reuse the existing CAN code and simplify bit-level packet handling.</p>
 <h2>Testing and results</h2>
 <h4>Connection Tests</h4>
-<p>
-    We tested our full system stack stationary inside, then outside in someone's car. 
-    We tested for packet rate, connection reliability, average downtimes, and what
-    situations caused these.
-    We had problems with the connection dropping, so after confirming the RasPi's 
-    networking and LTE connection were stable, we finally the issue in our reconnect
-    logic. 
-</p>
+<p>The team tested the full system indoors while stationary and then in a vehicle outdoors, measuring packet rate, connection reliability, and downtime. After verifying that the Pi networking and LTE link were stable, the team traced dropped connections to the reconnect logic.</p>
 <br>
 <h4>Data Display Delay</h4>
-<p>
-    We also tested the delay from our datasource (CAN lines on the RasPi). It started
-    out at about 2 seconds, which was under our 500ms goal. By shrinking the packet
-    size and using a different graphing library, we shrunk it down to under 250ms.
-</p>
+<p>Smaller packets and a different graphing library reduced the measured CAN-to-display delay from about 2 seconds to under 250 ms, meeting the 500 ms target.</p>
 <h2>Lessons learned</h2>
-<p>
-    If I were to redo this project, I would have used a robust RF link directly from the 
-    car, then sent data to the site from the ground station. We found that ensuring a 
-    reliable connection to the car is more important than a direct link to the website.
-</p>
+<p>Testing showed that a reliable connection to the car took priority over a direct cloud link. A future design would send telemetry over RF to a ground station, which would forward it to the website.</p>
         <div class="project-pagination">
           <a href="../index.html#projects"><span aria-hidden="true">&#8592;</span> All projects</a>
           <a href="../projects/airmo-drone-telemetry.html">Next project <span aria-hidden="true">&#8594;</span></a>

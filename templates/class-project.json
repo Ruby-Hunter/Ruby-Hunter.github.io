@@ -9,6 +9,7 @@
   "focus": "Main technical focus",
   "repositories": [],
   "overview": "Describe the assignment, your approach, and your contribution.",
+  "contributions": ["Describe a specific contribution using an action verb."],
   "flow": ["Input", "Processing", "Output"],
   "components": ["First component", "Second component"],
   "images": []

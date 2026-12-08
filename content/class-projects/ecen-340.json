@@ -3,76 +3,32 @@
   "collection": "class",
   "course": "ECEn 340",
   "title": "Electronic Circuit Design",
-  "summary": "A laser tag receiver circuit I designed and physically built, plus op-amp gain-bandwidth analysis for ECEn 340.",
+  "summary": "Design and bench verification of a laser tag receiver and LED transmitter, from ngspice simulation and breadboard prototyping to a two-layer PCB.",
   "area": "Electronic circuit design",
   "platform": "Analog circuits",
-  "focus": "Receiver design / Op-amp GBW",
+  "focus": "Active filters / PCB design / bench testing",
   "repositories": [],
-  "overview": "For ECEn 340: Electronic Circuit Design, I designed and physically built a circuit for a laser tag receiver. The 3D render above shows the receiver PCB. The schematics below document the input circuitry and op-amp band-pass filter stages.\n\nI also analyzed an op-amp's gain-bandwidth product (GBW), examining how its gain changes with frequency. The analysis is shown in the project image below.",
-  "flow": [
-    "Design",
-    "Build",
-    "Measure"
+  "overview": "The laser tag receiver converts modulated light into an electrical signal using a photodiode and four filters. A companion LED driver supplies the transmitter on the same two-layer board.",
+  "contributions": [
+    "Designed both the receiver and LED transmitter circuits. Simulated the receiver filters in ngspice and tested a breadboard prototype.",
+    "Drew the complete schematic, routed the two-layer PCB, and assembled the first board.",
+    "Corrected the LED-driver return path and current-setting resistor after testing, then verified the revised receiver and captured the transmitter spectrum."
   ],
-  "system_notes": "The receiver project took me from circuit design and simulation to a physical build. The separate op-amp analysis focused on frequency response and gain-bandwidth product.",
-  "components": [
-    "Laser tag receiver circuit: designed and physically built by me.",
-    "Op-amp band-pass filter stages in the receiver design.",
-    "Separate op-amp gain-bandwidth product (GBW) analysis."
-  ],
+  "components": [],
   "hero": {
-    "src": "/images/ecen-340_recv_pcb_3d.png",
-    "alt": "3D render of the receiver PCB showing through-hole resistors, capacitors, integrated circuits, and connectors.",
-    "caption": "Receiver PCB / 3D render.",
-    "width": 1350,
-    "height": 595
+    "src": "/images/ecen-340/board-3d-revised.png",
+    "alt": "3D CAD render of the revised laser tag PCB with the MCP6002, LED driver, and through-hole components.",
+    "caption": "Revised laser tag PCB in the 3D viewer.",
+    "width": 2163,
+    "height": 931
   },
-  "images": [
-    {
-      "src": "/images/ecen-340_laser-tag_recv.png",
-      "alt": "Laser tag receiver schematic with input circuitry, two op-amp band-pass filter stages, and simulation waveforms.",
-      "caption": "First design / 220× per stage; nominal RC corners: 1.00 and 5.56 kHz.",
-      "width": 1876,
-      "height": 1233
-    },
-    {
-      "src": "/images/ecen-340-recv_sim.png",
-      "alt": "Revised receiver simulation with two op-amp filter stages, updated component values, and transient output waveforms.",
-      "caption": "Revised simulation / 308.5× per stage; nominal RC corners: 1.22 and 4.84 kHz.",
-      "width": 1840,
-      "height": 1195
-    },
-    {
-      "src": "/images/ecen-340_recv_schem.png",
-      "alt": "PCB schematic showing the artificial-ground supply, photodiode input, two MCP6002 band-pass stages, transmitter, and connectors.",
-      "caption": "PCB schematic / 308.5× per stage; nominal RC corners: 1.27 and 4.84 kHz.",
-      "width": 1288,
-      "height": 564
-    },
-    {
-      "src": "/images/ecen-340_recv_pcb_layout.png",
-      "alt": "Two-layer receiver PCB layout with routed traces, copper pours, through-hole components, connectors, and test points.",
-      "caption": "Receiver PCB / two-layer layout.",
-      "width": 2101,
-      "height": 924
-    },
-    {
-      "src": "/images/ecen-340_opamp_gbw_analysis.png",
-      "alt": "Op-amp circuit simulation and frequency-response plots used to analyze gain-bandwidth product (GBW).",
-      "caption": "Op-amp gain-bandwidth analysis.",
-      "width": 1855,
-      "height": 1197
-    }
-  ],
   "next_project": "/class-projects/data-verification-validation.html",
   "story_links": [
-    {
-      "id": "design-journey",
-      "label": "03 / Design Journey"
-    }
+    { "id": "op-amp-gbw", "label": "03 / Op-amp bandwidth" },
+    { "id": "receiver-simulation", "label": "04 / Simulation and breadboard" },
+    { "id": "pcb-schematic", "label": "05 / PCB schematic" },
+    { "id": "pcb-layout", "label": "06 / PCB layout and 3D" },
+    { "id": "bench-test", "label": "07 / Bench testing" }
   ],
-  "hidden_sections": [
-    "system",
-    "components"
-  ]
+  "hidden_sections": ["system", "components"]
 }

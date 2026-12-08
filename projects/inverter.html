@@ -36,79 +36,66 @@
       </dl>
     </header>
     <figure class="document-figure project-image">
-      <a href="../images/project-inverter-halfbridge-pcb.png" aria-label="Open full-size image: Custom half-bridge PCB layout showing high-voltage switching components, gate-drive circuitry, and PWM inputs.">
-        <img src="../images/project-inverter-halfbridge-pcb.png" alt="Custom half-bridge PCB layout showing high-voltage switching components, gate-drive circuitry, and PWM inputs." width="1947" height="735">
+      <a href="../images/inverter/half-bridge-pcb.png" aria-label="Open full-size image: Custom half-bridge PCB layout showing high-voltage switching components, gate-drive circuitry, and PWM inputs.">
+        <img src="../images/inverter/half-bridge-pcb.png" alt="Custom half-bridge PCB layout showing high-voltage switching components, gate-drive circuitry, and PWM inputs." width="1947" height="735">
       </a>
       <figcaption>Half-bridge PCB layout / power switching and gate-drive circuitry</figcaption>
     </figure>
     <div class="document-body">
       <nav class="document-nav" aria-label="On this page">
         <a href="#overview">01 / Overview</a>
-        <a href="#system">02 / System outline</a>
-        <a href="#components">03 / Components</a>
-        <a href="#gallery">04 / Project images</a>
+        <a href="#contributions">02 / Contributions</a>
+        <a href="#system">03 / System outline</a>
+        <a href="#components">04 / Components</a>
+        <a href="#gallery">05 / Project images</a>
       </nav>
       <div class="document-sections">
         <section id="overview">
           <p class="eyebrow">01 / OVERVIEW</p><h2>The project</h2>
           <p>Control signals from the STM32 drive a custom half-bridge board, which drives the motor. A resolver connected to the motor feeds back into the STM32, closing the control loop.</p>
         </section>
+        <section id="contributions">
+          <p class="eyebrow">02 / CONTRIBUTIONS</p><h2>Contributions</h2>
+          <ul>
+<li>Selected the STM32G474 for its complementary PWM outputs, dead-time control, and ADCs.</li>
+<li>Wrote the microcontroller firmware as part of the motor controller team.</li>
+</ul>
+        </section>
         <section id="system">
-          <p class="eyebrow">02 / SYSTEM OUTLINE</p><h2>How it connects</h2>
+          <p class="eyebrow">03 / SYSTEM OUTLINE</p><h2>How it connects</h2>
           <figure class="document-figure flow-figure">
-          <img src="../images/project-inverter-flow.svg" alt="STM32 control to half-bridge board to motor to resolver, with resolver feedback returning to the STM32." width="600" height="330" loading="lazy">
+          <img src="../images/inverter/system-flow.svg" alt="STM32 control to half-bridge board to motor to resolver, with resolver feedback returning to the STM32." width="600" height="330" loading="lazy">
           <figcaption>System overview / Custom electric motor controller</figcaption>
         </figure>
         </section>
         <section id="components">
-          <p class="eyebrow">03 / COMPONENTS</p><h2>Hardware &amp; software</h2>
+          <p class="eyebrow">04 / COMPONENTS</p><h2>Hardware &amp; software</h2>
           <ul>
-            <li>STM32G474 microcontroller with timer PWM outputs, shown in the pinout.</li>
+<li>STM32G474 microcontroller with timer PWM outputs, shown in the pinout.</li>
 <li>Custom half-bridge PCB with high-voltage and gate-drive circuitry.</li>
 <li>Motor speed and torque control.</li>
 <li>Resolver feeding motor feedback into the STM32.</li>
-          </ul>
+</ul>
         </section>
         <section id="gallery">
-          <p class="eyebrow">04 / PROJECT IMAGES</p><h2>A closer look</h2>
+          <p class="eyebrow">05 / PROJECT IMAGES</p><h2>A closer look</h2>
           <div class="project-gallery"><figure class="document-figure project-image">
-      <a href="../images/project-inverter-pinout.png" aria-label="Open full-size image: STM32G474RETx pinout with TIM1 PWM outputs, complementary outputs, SPI1, and SWD pins highlighted.">
-        <img src="../images/project-inverter-pinout.png" alt="STM32G474RETx pinout with TIM1 PWM outputs, complementary outputs, SPI1, and SWD pins highlighted." width="861" height="931" loading="lazy">
+      <a href="../images/inverter/pinout.png" aria-label="Open full-size image: STM32G474RETx pinout with TIM1 PWM outputs, complementary outputs, SPI1, and SWD pins highlighted.">
+        <img src="../images/inverter/pinout.png" alt="STM32G474RETx pinout with TIM1 PWM outputs, complementary outputs, SPI1, and SWD pins highlighted." width="861" height="931" loading="lazy">
       </a>
       <figcaption>STM32G474 pin assignment / PWM, SPI, and debug connections</figcaption>
     </figure></div>
         </section>
         <!-- Add design decisions, testing, results, and lessons learned as HTML sections here. -->
 <h2>Design decisions</h2>
-<p>
-    Our goal was to make a motor inverter from scratch for our Cascadia Motion CM200DX motor
-    controller. The first important component we looked at was high-current power transfer. 
-    As this is a high-voltage motor controller, we need high voltage and current to flow 
-    through some of our circuits, so we had to take into account trace width, electrical
-    characteristics of components, and heat transfer.
-</p>
+<p>The team set out to build a motor inverter from scratch for the Cascadia Motion CM200DX motor controller project. High-current power transfer drove decisions about trace width, component ratings, and heat dissipation.</p>
 <br>
-<p>
-    When creating our first half-bridge board, we chose high-power MOSFETs to control
-    power, and due to current limits with our components, we used two MOSFETs for both
-    high and low switching with heat sinking on the back. 
-</p>
+<p>The first half-bridge board used two high-power MOSFETs on each switching side to meet the current requirement, with heat sinking on the back of the board.</p>
 <br>
-<p>
-    For the control scheme, we had to link the high-power gate driver circuit to a 
-    Microcontroller, but didn't want our high power to leak into it if things went wrong.
-    So we electrically isolated it using an optocoupler and separate ground, protecting its
-    delicate circuitry.
-</p>
+<p>The team isolated the gate driver from the microcontroller with an optocoupler and separate ground to protect the control circuitry during a fault.</p>
 <br>
-<p>
-    As for the microcontroller, I was in charge of choosing it and writing code for it. I
-    landed on the STM32G474 due to its reliable timers and PWM, multiple accurate ADCs, speed,
-    deadtime capabilities, and general speed. It also has heritage as a motor controller used
-    specifically for this purpose, and I had had STM32 experience, so it was the obvious choice.
-    In order to ensure proper timing for tasks, we decided on FreeRTOS as a framework, with
-    tasks for motor control, ADC reading, synthesis, and reading/writing CAN frames.
-</p>
+<p>Prior STM32 experience shortened firmware development. The team chose FreeRTOS to schedule motor control, ADC sampling, synthesis, and CAN communication.</p>
+
         <div class="project-pagination">
           <a href="../index.html#projects"><span aria-hidden="true">&#8592;</span> All projects</a>
           <a href="../projects/racing-telemetry.html">Next project <span aria-hidden="true">&#8594;</span></a>

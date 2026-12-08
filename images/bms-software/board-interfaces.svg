@@ -1,0 +1,33 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 330" role="img" aria-labelledby="title desc">
+  <title id="title">BMS master board and module monitors</title>
+  <desc id="desc">The master uses external NOR flash for logging and an LTC6820 transceiver to reach nine LTC6811-1 monitors over isoSPI, one per battery module.</desc>
+  <rect width="600" height="330" fill="#171d20"/>
+  <g stroke="#78dccc" stroke-width="2" fill="none">
+    <path d="M166 115h49m170 0h46M500 153v74"/>
+  </g>
+  <g fill="#202a2e" stroke="#506567">
+    <rect x="12" y="77" width="154" height="76" rx="5"/>
+    <rect x="215" y="77" width="170" height="76" rx="5"/>
+    <rect x="431" y="77" width="154" height="76" rx="5"/>
+    <rect x="104" y="227" width="481" height="80" rx="5"/>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif" text-anchor="middle" fill="#ecf0ee">
+    <text x="300" y="42" font-size="22">BMS master board</text>
+    <g font-size="19">
+      <text x="89" y="110">8 MB NOR flash</text>
+      <text x="300" y="110">STM32G474RE</text>
+      <text x="508" y="110">LTC6820</text>
+      <text x="345" y="260">9 daisy-chained LTC6811-1 monitors</text>
+    </g>
+    <g font-size="16" fill="#b9c7ca">
+      <text x="89" y="137">Battery log</text>
+      <text x="300" y="137">FreeRTOS</text>
+      <text x="508" y="137">Transceiver</text>
+      <text x="345" y="287">One chip per 12S4P battery module</text>
+    </g>
+    <g font-size="15" fill="#78dccc">
+      <text x="190" y="104">QSPI</text><text x="408" y="104">SPI</text>
+      <text x="468" y="195">isoSPI</text>
+    </g>
+  </g>
+</svg>

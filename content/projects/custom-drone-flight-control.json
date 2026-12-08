@@ -7,11 +7,15 @@
   "focus": "Balancing / Remote control",
   "github_url": "https://github.com/Ruby-Hunter/Drone_Project",
   "overview": "This project develops flight control software for drone balancing and remote control, with an STM32F1 microcontroller as the embedded platform.",
-  "flow": [
-    "Remote input",
-    "STM32F1 firmware",
-    "Flight control"
+  "contributions": [
+    "Designed the airframe and circuitry and developed STM32F1 firmware for PID balancing and remote control.",
+    "Checked PWM and I2C signals with a Saleae logic analyzer, then tested the balancing algorithm in flight.",
+    "Traced unstable IMU readings to vibration and combined vibration-resistant mounts with MPU6050 low-pass filtering."
   ],
+  "diagram": {
+    "src": "/images/custom-drone-flight-control/feedback-loop.svg",
+    "alt": "Remote input sets the command for the STM32F1 PID controller. PWM adjusts the motors. The MPU6050 senses the resulting motion and returns filtered measurements over I2C."
+  },
   "components": [
     "STM32F1 microcontroller as the firmware platform.",
     "Flight control software for drone balancing.",

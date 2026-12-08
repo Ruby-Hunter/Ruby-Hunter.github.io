@@ -67,21 +67,32 @@ def system_outline(project):
 
 def render_project(project, story, template):
     hidden_sections = set(project.get("hidden_sections", []))
+    if not project.get("contributions"):
+        hidden_sections.add("contributions")
     section_numbers = {"overview": "01"}
-    for section in ("system", "components", "gallery"):
+    for section in ("contributions", "system", "components", "gallery"):
         if section not in hidden_sections:
             section_numbers[section] = f"{len(section_numbers) + 1:02d}"
     optional_sections = {}
-    for section, label in (("system", "System outline"), ("components", "Components")):
-        visible = section not in hidden_sections
-        optional_sections[section + "_link"] = (
-            f'        <a href="#{section}">{section_numbers[section]} / {label}</a>' if visible else ""
-        )
-        fragment = Template((ROOT / "templates" / (section + "-section.html")).read_text(encoding="utf-8"))
-        optional_sections[section + "_section"] = fragment.substitute(
-            system=system_outline(project),
-            components="\n".join(f"<li>{escape(item)}</li>" for item in project["components"]),
-        ) if visible else ""
+    for section, label, heading in (
+        ("contributions", "Contributions", "Contributions"),
+        ("system", "System outline", "How it connects"),
+        ("components", "Components", "Hardware &amp; software"),
+    ):
+        if section in hidden_sections:
+            optional_sections[section + "_link"] = optional_sections[section + "_section"] = ""
+            continue
+        number = section_numbers[section]
+        if section == "system":
+            body = system_outline(project)
+        else:
+            items = "\n".join(f"<li>{escape(item)}</li>" for item in project[section])
+            body = f"<ul>\n{items}\n</ul>"
+        optional_sections[section + "_link"] = f'        <a href="#{section}">{number} / {label}</a>'
+        optional_sections[section + "_section"] = f'''        <section id="{section}">
+          <p class="eyebrow">{number} / {label.upper()}</p><h2>{heading}</h2>
+          {body}
+        </section>'''
     fields = ("area", "platform", "focus", "course", "role", "year", "status")
     metadata = []
     for field in fields:
@@ -109,8 +120,6 @@ def render_project(project, story, template):
         repository_links=repository_buttons(project),
         hero=image_figure(project["hero"], lazy=False) if project.get("hero") else "",
         overview=paragraphs(project["overview"]),
-        system=system_outline(project),
-        components="\n".join(f"<li>{escape(item)}</li>" for item in project["components"]),
         gallery_link=f'<a href="#gallery">{section_numbers["gallery"]} / Project images</a>' if images else "",
         story_links="".join(
             f'\n        <a href="#{escape(link["id"], quote=True)}">{escape(link["label"])}</a>'

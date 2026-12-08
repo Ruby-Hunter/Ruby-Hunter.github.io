@@ -37,16 +37,17 @@
       </dl>
     </header>
     <figure class="document-figure project-image">
-      <a href="../images/project-data-validation-packet-display.png" aria-label="Open full-size image: Telemetry Central Packeting terminal showing input data, a packet, its type, and a 32-bit packet length.">
-        <img src="../images/project-data-validation-packet-display.png" alt="Telemetry Central Packeting terminal showing input data, a packet, its type, and a 32-bit packet length." width="580" height="660">
+      <a href="../images/data-verification-validation/packet-display.png" aria-label="Open full-size image: Telemetry Central Packeting terminal showing input data, a packet, its type, and a 32-bit packet length.">
+        <img src="../images/data-verification-validation/packet-display.png" alt="Telemetry Central Packeting terminal showing input data, a packet, its type, and a 32-bit packet length." width="580" height="660">
       </a>
       <figcaption>Packet display / input data, encoded packet, type, and length</figcaption>
     </figure>
     <div class="document-body">
       <nav class="document-nav" aria-label="On this page">
         <a href="#overview">01 / Overview</a>
-        <a href="#system">02 / System outline</a>
-        <a href="#components">03 / Components</a>
+        <a href="#contributions">02 / Contributions</a>
+        <a href="#system">03 / System outline</a>
+        <a href="#components">04 / Components</a>
         
       </nav>
       <div class="document-sections">
@@ -54,22 +55,28 @@
           <p class="eyebrow">01 / OVERVIEW</p><h2>The project</h2>
           <p>An ESP32 and FPGA receive weather data from a peripheral device. The system computes a CRC checksum, packetizes the data, and sends it to a remote server for display.</p>
         </section>
+        <section id="contributions">
+          <p class="eyebrow">02 / CONTRIBUTIONS</p><h2>Contributions</h2>
+          <ul>
+<li>Designed and built the complete weather-data verification system, including the ESP32 firmware and FPGA logic.</li>
+<li>Implemented CRC verification and packet formatting, integrated the remote server, and tested the data path from the weather peripheral to the server display.</li>
+</ul>
+        </section>
         <section id="system">
-          <p class="eyebrow">02 / SYSTEM OUTLINE</p><h2>How it connects</h2>
+          <p class="eyebrow">03 / SYSTEM OUTLINE</p><h2>How it connects</h2>
           <div class="architecture-flow" aria-label="Conceptual system flow"><span>Weather peripheral</span><i aria-hidden="true">&#8594;</i><span>ESP32 + FPGA</span><i aria-hidden="true">&#8594;</i><span>CRC + Packetization</span><i aria-hidden="true">&#8594;</i><span>Remote server</span></div>
         </section>
         <section id="components">
-          <p class="eyebrow">03 / COMPONENTS</p><h2>Hardware &amp; software</h2>
+          <p class="eyebrow">04 / COMPONENTS</p><h2>Hardware &amp; software</h2>
           <ul>
-            <li>Peripheral device supplying weather data.</li>
+<li>Peripheral device supplying weather data.</li>
 <li>ESP32 and FPGA for the data verification system.</li>
 <li>CRC checksum computation and data packetization.</li>
 <li>Remote server for displaying the transmitted data.</li>
-          </ul>
+</ul>
         </section>
         
-        <!-- Add design decisions, testing, results, and lessons learned as HTML sections here. -->
-
+        
         <div class="project-pagination">
           <a href="../index.html#class-projects"><span aria-hidden="true">&#8592;</span> Class projects</a>
           <a href="../class-projects/ecen-340.html">Next project <span aria-hidden="true">&#8594;</span></a>

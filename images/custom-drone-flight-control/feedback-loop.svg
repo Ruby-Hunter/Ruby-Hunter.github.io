@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 330" role="img" aria-labelledby="title desc">
+  <title id="title">Drone balancing loop</title>
+  <desc id="desc">Remote input feeds a PID controller on the STM32F1. Its PWM outputs adjust the motors. The MPU6050 senses the resulting motion and sends filtered measurements back over I2C.</desc>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10" fill="#78dccc"/></marker>
+  </defs>
+  <rect width="600" height="330" fill="#171d20"/>
+  <g fill="#202a2e" stroke="#506567">
+    <rect x="16" y="82" width="128" height="74" rx="5"/>
+    <rect x="220" y="76" width="160" height="86" rx="5"/>
+    <rect x="456" y="82" width="128" height="74" rx="5"/>
+    <rect x="368" y="223" width="192" height="76" rx="5"/>
+  </g>
+  <g fill="none" stroke="#78dccc" stroke-width="2" marker-end="url(#tip)">
+    <path d="M144 119h74"/><path d="M380 119h74"/>
+    <path d="M520 156v65"/><path d="M368 261h-68v-97"/>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif" text-anchor="middle" fill="#ecf0ee" font-size="20">
+    <text x="80" y="126">Remote input</text>
+    <text x="300" y="114">STM32F1</text><text x="300" y="140" font-size="16">PID controller</text>
+    <text x="520" y="126">Motors</text>
+    <text x="464" y="252">MPU6050</text><text x="464" y="278" font-size="16">Low-pass filtering</text>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#78dccc">
+    <text x="418" y="108" text-anchor="middle">PWM</text>
+    <text x="508" y="197" text-anchor="end">Airframe motion</text>
+    <text x="286" y="230" text-anchor="end">I2C feedback</text>
+  </g>
+</svg>

@@ -7,6 +7,10 @@
   "focus": "CRC / Packetization",
   "github_url": "",
   "overview": "An ESP32 and FPGA receive weather data from a peripheral device. The system computes a CRC checksum, packetizes the data, and sends it to a remote server for display.",
+  "contributions": [
+    "Designed and built the complete weather-data verification system, including the ESP32 firmware and FPGA logic.",
+    "Implemented CRC verification and packet formatting, integrated the remote server, and tested the data path from the weather peripheral to the server display."
+  ],
   "flow": [
     "Weather peripheral",
     "ESP32 + FPGA",
@@ -20,7 +24,7 @@
     "Remote server for displaying the transmitted data."
   ],
   "hero": {
-    "src": "/images/project-data-validation-packet-display.png",
+    "src": "/images/data-verification-validation/packet-display.png",
     "alt": "Telemetry Central Packeting terminal showing input data, a packet, its type, and a 32-bit packet length.",
     "caption": "Packet display / input data, encoded packet, type, and length",
     "width": 580,

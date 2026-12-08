@@ -39,8 +39,9 @@
     <div class="document-body">
       <nav class="document-nav" aria-label="On this page">
         <a href="#overview">01 / Overview</a>
-        <a href="#system">02 / System outline</a>
-        <a href="#components">03 / Components</a>
+        <a href="#contributions">02 / Contributions</a>
+        <a href="#system">03 / System outline</a>
+        <a href="#components">04 / Components</a>
         
       </nav>
       <div class="document-sections">
@@ -48,46 +49,38 @@
           <p class="eyebrow">01 / OVERVIEW</p><h2>The project</h2>
           <p>Methane measurements are received by the UAV and transmitted over an RF telemetry link. The ground station receives the data and displays it for monitoring.</p>
         </section>
+        <section id="contributions">
+          <p class="eyebrow">02 / CONTRIBUTIONS</p><h2>Contributions</h2>
+          <ul>
+<li>Evaluated LTE for the airborne link and helped select the Digi XBee SX 868 for a direct connection to the ground station.</li>
+<li>Compared display options and selected Grafana for its database integration and configurable dashboards.</li>
+<li>Tested display latency and radio reliability with obstructions and at distances beyond 1 km.</li>
+</ul>
+        </section>
         <section id="system">
-          <p class="eyebrow">02 / SYSTEM OUTLINE</p><h2>How it connects</h2>
+          <p class="eyebrow">03 / SYSTEM OUTLINE</p><h2>How it connects</h2>
           <figure class="document-figure flow-figure">
-          <img src="../images/project-airmo-flow.svg" alt="Methane measurements enter the UAV, travel over RF telemetry, and are displayed by the ground station." width="600" height="330" loading="lazy">
+          <img src="../images/airmo-drone-telemetry/system-flow.svg" alt="Methane measurements enter the UAV, travel over RF telemetry, and are displayed by the ground station." width="600" height="330" loading="lazy">
           <figcaption>System overview / AIRMO drone telemetry system</figcaption>
         </figure>
         </section>
         <section id="components">
-          <p class="eyebrow">03 / COMPONENTS</p><h2>Hardware &amp; software</h2>
+          <p class="eyebrow">04 / COMPONENTS</p><h2>Hardware &amp; software</h2>
           <ul>
-            <li>Methane measurement data as the telemetry input.</li>
+<li>Methane measurement data as the telemetry input.</li>
 <li>UAV receiving and transmitting the measurements.</li>
 <li>RF telemetry link between UAV and ground station.</li>
 <li>Ground-station display for the received data.</li>
-          </ul>
+</ul>
         </section>
         
         <!-- Add design decisions, testing, results, and lessons learned as HTML sections here. -->
 <h2>Design decisions</h2>
-<p>The first major consideration in this project was how to get data from the drone to the ground.
-I first thought of LTE, as I had used Websockets in previous projects, but LTE did not match
-the project specifications. A direct connection to our viewing laptop was wanted. As the main
-concern here was reliability, we settled on the Digi XBee SX 868. It occupied a legal
-European band, was extremely reliable, and was easy to interact with in code. 
-</p>
+<p>Evaluated LTE based on prior WebSocket experience. The project required a reliable, direct connection to the viewing laptop. The team selected the Digi XBee SX 868 for its European operating band, link reliability, and straightforward software interface.</p>
 <br>
-<p>
-    The next question was how the data we had should be visually displayed. I looked at a couple
-    of options, such as a custom React display or graphing software. I decided on Grafana, as 
-    it is customizable, easy to use, and interacts with databases seamlessly.
-</p>
+<p>Compared a custom React display with existing graphing tools. Selected Grafana for its configurable dashboards and database integration.</p>
 <h2>Testing and results</h2>
-<p>
-    I tested every aspect of this system, starting with datarate to the graphs, 
-    readings-to-display lag, database lag, and reliability with physical objects blocking 
-    at various distances. Due to European laws on RF bands, we could only have a reliable 
-    packet rate of 2 Hz, but it was extremely reliable. I found it had no problems behind 
-    smaller objects like trees up to 300m, and it worked well with line of sight past 
-    1km, which was our specification.
-</p>
+<p>Tested the data rate, display and database latency, and RF reliability at different distances and with obstructions. Within the regional RF constraints, the link sustained a reliable packet rate of 2 Hz. It worked behind small obstructions such as trees up to 300 m away and exceeded the 1 km line-of-sight requirement.</p>
 <!-- <h2>Lessons learned</h2> -->
 <!-- Explain what you would improve or do differently next time. -->
 

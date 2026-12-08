@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Safety-critical software for a distributed BMS with one board per battery, running on STM32G474 with FreeRTOS for BYU Racing’s Formula SAE car.">
+  <meta name="description" content="Battery monitoring, fault handling, and persistent logging for the BYU Racing Formula SAE battery pack.">
   <meta name="theme-color" content="#101416">
   <title>BMS Software | Blake Hill</title>
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
@@ -27,49 +27,57 @@
     <header class="document-header">
       <p class="eyebrow">PROJECT 04 / EMBEDDED SOFTWARE</p>
       <h1>BMS Software</h1>
-      <p class="document-lead">Safety-critical software for a distributed BMS with one board per battery, running on STM32G474 with FreeRTOS for BYU Racing’s Formula SAE car.</p>
+      <p class="document-lead">Battery monitoring, fault handling, and persistent logging for the BYU Racing Formula SAE battery pack.</p>
       <div class="repository-links" aria-label="Project source repositories"><a class="button repository-link" href="https://github.com/BYU-Racing/BMS_2027" target="_blank" rel="noopener noreferrer">BMS firmware <span aria-hidden="true">&#8599;</span></a></div>
       <dl class="project-metadata">
         <div><dt>AREA</dt><dd>Embedded software</dd></div>
 <div><dt>PLATFORM</dt><dd>STM32G474RE / FreeRTOS</dd></div>
-<div><dt>FOCUS</dt><dd>Distributed BMS / isoSPI / CAN</dd></div>
+<div><dt>FOCUS</dt><dd>Firmware architecture / Flash logging</dd></div>
+<div><dt>ROLE</dt><dd>BMS software lead</dd></div>
 <div><dt>STATUS</dt><dd>In development</dd></div>
       </dl>
     </header>
     <figure class="document-figure project-image">
-      <a href="../images/project-bms-pinout.png" aria-label="Open full-size image: STM32G474RETx pinout for a board in the distributed BMS, with CAN, SPI, I2C, UART, USB, Quad-SPI, and digital output assignments.">
-        <img src="../images/project-bms-pinout.png" alt="STM32G474RETx pinout for a board in the distributed BMS, with CAN, SPI, I2C, UART, USB, Quad-SPI, and digital output assignments." width="928" height="918">
+      <a href="../images/bms-software/pinout.png" aria-label="Open full-size image: STM32G474RE master-board MCU pinout showing CAN, SPI and Quad-SPI peripheral assignments.">
+        <img src="../images/bms-software/pinout.png" alt="STM32G474RE master-board MCU pinout showing CAN, SPI and Quad-SPI peripheral assignments." width="928" height="918">
       </a>
-      <figcaption>BMS STM32G474RE pin assignment.</figcaption>
+      <figcaption>STM32G474RE pin assignments on the BMS master board.</figcaption>
     </figure>
     <div class="document-body">
       <nav class="document-nav" aria-label="On this page">
         <a href="#overview">01 / Overview</a>
-        <a href="#system">02 / System outline</a>
-        <a href="#components">03 / Components</a>
+        <a href="#contributions">02 / Contributions</a>
+        <a href="#system">03 / System outline</a>
+        <a href="#components">04 / Components</a>
         
       </nav>
       <div class="document-sections">
         <section id="overview">
           <p class="eyebrow">01 / OVERVIEW</p><h2>The project</h2>
-          <p>I am developing custom battery management system (BMS) software for BYU Racing’s Formula SAE car. We use a distributed architecture with one BMS board per battery, and our software runs on the STM32G474RE with FreeRTOS.</p>
-<p>Our design uses isoSPI in addition to CAN, SPI, and QUADSPI. A USB connection is used to program the MCU, and I2C provides communication with the BMS ICs. My work focuses on the distributed BMS firmware and integrating these interfaces with the battery hardware.</p>
-<p>The BMS software is safety-critical for the car. Reliable battery monitoring and fault handling are essential to protecting the battery system and supporting safe vehicle operation.</p>
+          <p>The battery management system monitors nine battery modules from one STM32G474RE master board. An 8 MB external NOR flash stores timestamped voltage and temperature extrema and peak current.</p>
+        </section>
+        <section id="contributions">
+          <p class="eyebrow">02 / CONTRIBUTIONS</p><h2>Contributions</h2>
+          <ul>
+<li>Led firmware development for BYU Racing&#x27;s battery management system.</li>
+<li>Designed the FreeRTOS software architecture, separating device drivers from pack control, safety logic, and CAN communication.</li>
+<li>Wrote the external flash memory manager to store 32-byte battery records and persist the next write address across startups.</li>
+</ul>
         </section>
         <section id="system">
-          <p class="eyebrow">02 / SYSTEM OUTLINE</p><h2>How it connects</h2>
-          <div class="architecture-flow" aria-label="Conceptual system flow"><span>One BMS board per battery</span><i aria-hidden="true">&#8594;</i><span>STM32G474RE / FreeRTOS</span><i aria-hidden="true">&#8594;</i><span>Battery and vehicle interfaces</span></div><p>The firmware is being developed around safety, reliability, and adherence to the FSAE ruleset. Each battery has its own BMS board within the distributed architecture. Its interfaces include CAN, isoSPI, SPI, and QUADSPI, plus USB for programming the MCU and I2C for communication with the BMS ICs.</p>
+          <p class="eyebrow">03 / SYSTEM OUTLINE</p><h2>How it connects</h2>
+          <figure class="document-figure flow-figure">
+          <img src="../images/bms-software/board-interfaces.svg" alt="The STM32G474RE master connects to external NOR flash and an LTC6820 transceiver. An isoSPI daisy chain connects nine LTC6811-1 chips, one per battery module." width="600" height="330" loading="lazy">
+          <figcaption>System overview / BMS Software</figcaption>
+        </figure><p>One STM32G474RE master board serves all nine battery modules. Each 12S4P module has one LTC6811-1 monitor. The master communicates with the nine-chip daisy chain through an LTC6820 isoSPI transceiver.</p>
         </section>
         <section id="components">
-          <p class="eyebrow">03 / COMPONENTS</p><h2>Hardware &amp; software</h2>
+          <p class="eyebrow">04 / COMPONENTS</p><h2>Hardware &amp; software</h2>
           <ul>
-            <li>Distributed BMS architecture with one board per battery.</li>
-<li>STM32G474RE microcontroller running our software with FreeRTOS.</li>
-<li>CAN, isoSPI, SPI, and QUADSPI communication interfaces.</li>
-<li>USB connection for programming the MCU.</li>
-<li>I2C communication with the BMS ICs.</li>
-<li>Additional UART5 and digital output assignments shown in the pinout.</li>
-          </ul>
+<li>STM32G474RE master running FreeRTOS and communicating with the vehicle over CAN.</li>
+<li>LTC6820 transceiver and nine LTC6811-1 monitors for the 108S4P pack.</li>
+<li>SST26VF064B NOR flash for persistent battery records.</li>
+</ul>
         </section>
         
         
