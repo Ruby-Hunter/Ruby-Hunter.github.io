@@ -9,11 +9,6 @@
   "focus": "Active filters / PCB design / bench testing",
   "repositories": [],
   "overview": "The laser tag receiver converts modulated light into an electrical signal using a photodiode and four filters. A companion LED driver supplies the transmitter on the same two-layer board.",
-  "contributions": [
-    "Designed both the receiver and LED transmitter circuits. Simulated the receiver filters in ngspice and tested a breadboard prototype.",
-    "Drew the complete schematic, routed the two-layer PCB, and assembled the first board.",
-    "Corrected the LED-driver return path and current-setting resistor after testing, then verified the revised receiver and captured the transmitter spectrum."
-  ],
   "components": [],
   "hero": {
     "src": "/images/ecen-340/board-3d-revised.png",
@@ -24,6 +19,7 @@
   },
   "next_project": "/class-projects/data-verification-validation.html",
   "story_links": [
+    { "id": "contributions", "label": "02 / Contributions and Design Journey" },
     { "id": "op-amp-gbw", "label": "03 / Op-amp bandwidth" },
     { "id": "receiver-simulation", "label": "04 / Simulation and breadboard" },
     { "id": "pcb-schematic", "label": "05 / PCB schematic" },

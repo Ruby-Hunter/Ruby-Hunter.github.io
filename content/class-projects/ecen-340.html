@@ -1,3 +1,12 @@
+<section id="contributions">
+  <p class="eyebrow">02 / CONTRIBUTIONS AND DESIGN JOURNEY</p>
+  <h2>Contributions and Design Journey</h2>
+  <p>I designed the receiver and LED transmitter, built a breadboard prototype, and laid out and bench-tested the two-layer PCB. Since the start of the semester, I've learned to analyze op-amp gain-bandwidth product (GBW) and MOSFET configurations, use small-signal analysis, design filters, and simulate circuits and signals. I gained practical experience designing a complex circuit, testing it at every stage of development, and making changes based on what I found.</p>
+  <h3>BYU Aims</h3>
+  <p><strong>Character Building.</strong> This class strengthened my work ethic. Tough projects like this draw on knowledge from several disciplines and take consistent effort. I keep working until a project consistently meets specifications without cutting corners.</p>
+  <p><strong>Intellectually Enlarging.</strong> Learning about circuit design and analysis greatly increased my knowledge of the complexities of microelectronics and especially the limitations and potential issues that can arise from certain circuit configurations. I now have a much greater understanding of how to design circuits for real-world applications and how to interact with them.</p>
+</section>
+
 <section id="op-amp-gbw" class="course-artifact">
   <p class="eyebrow">03 / OP-AMP BANDWIDTH</p>
   <h2>Estimating gain-bandwidth product</h2>
@@ -30,17 +39,17 @@
   <div class="project-gallery">
     <figure class="document-figure project-image">
       <a href="../images/ecen-340/simulation-original.png"><img src="../images/ecen-340/simulation-original.png" width="1876" height="1233" loading="lazy" alt="Initial receiver simulation with two 220-times inverting filters, photodiode model, and transient output."></a>
-      <figcaption>Figure 2. Initial filter simulation with 220&times; nominal gain per stage.</figcaption>
+      <figcaption>Figure 2. Initial Filter Simulation</figcaption>
     </figure>
     <figure class="document-figure project-image">
       <a href="../images/ecen-340/simulation-revised.png"><img src="../images/ecen-340/simulation-revised.png" width="1840" height="1195" loading="lazy" alt="Revised receiver simulation with two 308.5-times inverting filters, a 4.7 nanofarad photodiode shunt capacitor, and transient output."></a>
-      <figcaption>Figure 3. Revised ngspice simulation showing the passive low-pass, two active band-pass stages, and the passive high-pass between them.</figcaption>
+      <figcaption>Figure 3. Revised Filter Simulation</figcaption>
     </figure>
   </div>
   <p>At a resistor-only noise gain of roughly 309.5, the MCP6002's 1 MHz GBW would allow about 3.2 kHz of closed-loop bandwidth. The capacitors make the actual noise gain frequency-dependent. A dominant-pole calculation with the revised simulation values and interstage loading estimates <strong>8.4 dB of small-signal gain variation</strong> from Vin to rx over 2–5 kHz, versus 1.8 dB with ideal op amps. The calculated gain peaks at 90.7 dB near 2.03 kHz and falls to 82.3 dB at 5 kHz.</p>
   <figure class="document-figure project-image">
     <a href="../images/ecen-340/filter-flatness.svg"><img src="../images/ecen-340/filter-flatness.svg" width="720" height="404" loading="lazy" alt="Calculated 2 to 5 kilohertz small-signal gain comparison showing an 8.4 decibel span with 1 megahertz gain-bandwidth and 1.8 decibels with ideal op amps."></a>
-    <figcaption>Figure 4. Small-signal estimate using the revised simulation values. The model starts at Vin, the voltage after the photodiode input network, and ends at rx.</figcaption>
+    <figcaption>Figure 4. Small-signal estimate using the revised simulation values.</figcaption>
   </figure>
   <p><strong>Skill demonstrated.</strong> Designing active filters, calculating RC corners, and estimating the effect of finite op-amp bandwidth on cascaded gain.</p>
 </section>
@@ -69,11 +78,11 @@
   <h2>Laying out and building the two-layer board</h2>
   <p><strong>Problem.</strong> The board needed to fit the receiver, transmitter, connectors, and test points on two layers while keeping the MCP6002 signal paths short.</p>
   <p><strong>Contribution.</strong> Placed the components, routed both copper layers, and positioned the decoupling capacitors close to the op-amp supply pins. The 3D inspection checked connector orientation and test point access. After assembly and testing of the first board, the layout was updated to reflect the schematic changes.</p>
-  <p><strong>Result.</strong> The revised layout routes J3 pin 5 and R8 to &minus;BATT. On the bench, the revised receiver passed all three course checks, and the transmitter showed the expected 2 kHz tone. <a href="#bench-test">See the bench results</a></p>
+  <p><strong>Result.</strong> The revised layout routes J3 pin 5 and R8 to &minus;BATT. On the test bench, the receiver recovered all three tones, and the transmitter showed the expected 2 kHz tone. <a href="#bench-test">See the bench results</a></p>
   <div class="project-gallery">
     <figure class="document-figure project-image">
       <a href="../images/ecen-340/layout-original.png"><img src="../images/ecen-340/layout-original.png" width="2101" height="924" loading="lazy" alt="Original two-layer layout with J3 pin 5 and the return end of R8 labeled GND at the lower left."></a>
-      <figcaption>Figure 7. Original two-layer routing. The lower-left driver section shows the GND connections.</figcaption>
+      <figcaption>Figure 7. Original two-layer routing.</figcaption>
     </figure>
     <figure class="document-figure project-image">
       <a href="../images/ecen-340/layout-revised.png"><img src="../images/ecen-340/layout-revised.png" width="1987" height="871" loading="lazy" alt="Revised two-layer layout with J3 pin 5 and the return end of R8 labeled battery negative at the lower left."></a>
@@ -95,29 +104,18 @@
   <p class="eyebrow">07 / BENCH TESTING</p>
   <h2>Testing the revised board</h2>
   <p><strong>Problem.</strong> The receiver had to recover three player tones with sufficient separation from noise and similar output magnitudes. The transmitter bench check targeted 70 mA through the LED.</p>
-  <p><strong>Contribution.</strong> Bench-tested the revised board and recorded both oscilloscope captures. For the receiver test, the transmitter cycled through 1,250 Hz, 2,000 Hz, and 3,636 Hz in 56 ms intervals. The course grader calculated an FFT and excluded those tones and their harmonics to identify the largest remaining noise peak.</p>
-  <h3>Receiver test &middot; <code>r07.csv</code></h3>
-  <p><strong>Result.</strong> All three receiver checks passed. The grader reported tone magnitudes of 0.649 V at 1,250 Hz, 0.674 V at 2,000 Hz, and 0.494 V at 3,636 Hz. The largest residual noise peak was 0.117 V at about 10.0 kHz.</p>
-  <table class="course-results">
-    <caption>Receiver autograder results</caption>
-    <thead>
-      <tr><th scope="col">Check</th><th scope="col">Measured</th><th scope="col">Requirement</th></tr>
-    </thead>
-    <tbody>
-      <tr><th scope="row">Sample rate</th><td>100.0 kHz</td><td>&gt; 80 kHz</td></tr>
-      <tr><th scope="row">Weakest tone minus noise peak</th><td>0.377 V</td><td>&gt; 0.033 V</td></tr>
-      <tr><th scope="row">Tone flatness (max &minus; min) / mean</th><td>0.298 (29.8%)</td><td>&lt; 0.707 (70.7%)</td></tr>
-    </tbody>
-  </table>
+  <p><strong>Contribution.</strong> Bench-tested the revised board and recorded both oscilloscope captures. For the receiver test, the transmitter cycled through 1,250 Hz, 2,000 Hz, and 3,636 Hz in 56 ms intervals. The test bench used an FFT to measure the tones and identify the largest noise peak outside the tones and their harmonics.</p>
+  <h3>Receiver Test</h3>
+  <p><strong>Result.</strong> The test bench measured tone magnitudes of 0.649 V at 1,250 Hz, 0.674 V at 2,000 Hz, and 0.494 V at 3,636 Hz. The largest residual noise peak was 0.117 V at about 10.0 kHz.</p>
   <figure class="document-figure project-image">
     <a href="../images/ecen-340/receiver-test.svg"><img src="../images/ecen-340/receiver-test.svg" width="640" height="340" loading="lazy" alt="Receiver FFT magnitudes with peaks near 1.25, 2.00, and 3.64 kilohertz."></a>
-    <figcaption>Figure 11. Scope FFT magnitudes from r07.csv, plotted to 5 kHz. The three main peaks are at 1.25, 2.00, and 3.64 kHz. The course grader used its own FFT for the results above.</figcaption>
+    <figcaption>Figure 11. Oscilloscope FFT magnitudes up to 5 kHz. The three main peaks are at 1.25, 2.00, and 3.64 kHz.</figcaption>
   </figure>
-  <h3>Transmitter test &middot; <code>trans07.csv</code></h3>
-  <p><strong>Result.</strong> The course grader found a 2,000 Hz peak with a magnitude of 85.3 mV. The scope export gives the signal in volts. Converting it to LED current requires the current-sense resistance or probe scaling.</p>
+  <h3>Transmitter Test</h3>
+  <p><strong>Result.</strong> The test bench measured a 2,000 Hz peak with a magnitude of 85.3 mV. The scope export gives the signal in volts. Converting it to LED current requires the current-sense resistance or probe scaling.</p>
   <figure class="document-figure project-image">
     <a href="../images/ecen-340/transmitter-test.svg"><img src="../images/ecen-340/transmitter-test.svg" width="640" height="340" loading="lazy" alt="Transmitter FFT magnitudes showing the 2 kilohertz fundamental and 6 kilohertz third harmonic."></a>
-    <figcaption>Figure 12. Scope FFT magnitudes from trans07.csv. The main peak is at 2 kHz, with a third harmonic at 6 kHz.</figcaption>
+    <figcaption>Figure 12. Oscilloscope FFT magnitudes. The main peak is at 2 kHz, with a third harmonic at 6 kHz.</figcaption>
   </figure>
   <p><strong>Skill demonstrated.</strong> Capturing and interpreting scope data, identifying tones and harmonics in an FFT, and checking measured receiver performance against numerical requirements.</p>
 </section>
