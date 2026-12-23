@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Verifying weather data before sending it to a remote server.">
+  <meta name="description" content="I designed FPGA logic to validate sensor data and built a programmable timer with an AXI4-Lite slave interface. I also wrote the Linux driver that controls the timer.">
   <meta name="theme-color" content="#101416">
-  <title>Data verification &amp; validation | Blake Hill</title>
+  <title>FPGA sensor validation and AXI4-Lite timer | Blake Hill</title>
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css">
 </head>
@@ -26,57 +26,92 @@
     <a class="back-link" href="../index.html#class-projects"><span aria-hidden="true">&#8592;</span> BACK TO CLASS PROJECTS</a>
     <header class="document-header">
       <p class="eyebrow">PROJECT 04 / EMBEDDED &amp; DIGITAL LOGIC</p>
-      <h1>Data verification &amp; validation</h1>
-      <p class="document-lead">Verifying weather data before sending it to a remote server.</p>
+      <h1>FPGA sensor validation and AXI4-Lite timer</h1>
+      <p class="document-lead">I designed FPGA logic to validate sensor data and built a programmable timer with an AXI4-Lite slave interface. I also wrote the Linux driver that controls the timer.</p>
       
       <dl class="project-metadata">
         <div><dt>AREA</dt><dd>Embedded &amp; digital logic</dd></div>
-<div><dt>PLATFORM</dt><dd>ESP32 / FPGA</dd></div>
-<div><dt>FOCUS</dt><dd>CRC / Packetization</dd></div>
-<div><dt>COURSE</dt><dd>Class project</dd></div>
+<div><dt>PLATFORM</dt><dd>FPGA / ESP32 / Linux</dd></div>
+<div><dt>FOCUS</dt><dd>SystemVerilog / AXI4-Lite</dd></div>
+<div><dt>COURSE</dt><dd>ECEn 320 / ECEn 427</dd></div>
+<div><dt>ROLE</dt><dd>FPGA logic and driver development</dd></div>
       </dl>
     </header>
     <figure class="document-figure project-image">
-      <a href="../images/data-verification-validation/packet-display.png" aria-label="Open full-size image: Telemetry Central Packeting terminal showing input data, a packet, its type, and a 32-bit packet length.">
-        <img src="../images/data-verification-validation/packet-display.png" alt="Telemetry Central Packeting terminal showing input data, a packet, its type, and a 32-bit packet length." width="580" height="660">
+      <a href="../images/data-verification-validation/vga-timing.png" aria-label="Open full-size image: Vivado device view highlighting the FPGA registers that track horizontal pixel position.">
+        <img src="../images/data-verification-validation/vga-timing.png" alt="Vivado device view highlighting the FPGA registers that track horizontal pixel position." width="1401" height="729">
       </a>
-      <figcaption>Packet display / input data, encoded packet, type, and length</figcaption>
+      <figcaption>ECEn 320 / VGA timing logic in Vivado. The highlighted registers track the current pixel column.</figcaption>
     </figure>
     <div class="document-body">
       <nav class="document-nav" aria-label="On this page">
         <a href="#overview">01 / Overview</a>
-        <a href="#contributions">02 / Contributions</a>
-        <a href="#system">03 / System outline</a>
-        <a href="#components">04 / Components</a>
-        
+
+
+
+
+        <a href="#contributions">02 / Sensor validation</a>
+        <a href="#system">03 / Packet format</a>
+        <a href="#components">04 / AXI4-Lite timer</a>
       </nav>
       <div class="document-sections">
         <section id="overview">
           <p class="eyebrow">01 / OVERVIEW</p><h2>The project</h2>
-          <p>An ESP32 and FPGA receive weather data from a peripheral device. The system computes a CRC checksum, packetizes the data, and sends it to a remote server for display.</p>
+          <p>I used the Vivado Design Suite to simulate my SystemVerilog designs and inspect how the logic mapped onto the FPGA. In ECEn 320, I built a validator to decide which sensor readings to trust. In ECEn 427, I built a peripheral that Linux software could configure through memory-mapped registers.</p>
         </section>
-        <section id="contributions">
-          <p class="eyebrow">02 / CONTRIBUTIONS</p><h2>Contributions</h2>
-          <ul>
-<li>Designed and built the complete weather-data verification system, including the ESP32 firmware and FPGA logic.</li>
-<li>Implemented CRC verification and packet formatting, integrated the remote server, and tested the data path from the weather peripheral to the server display.</li>
-</ul>
-        </section>
-        <section id="system">
-          <p class="eyebrow">03 / SYSTEM OUTLINE</p><h2>How it connects</h2>
-          <div class="architecture-flow" aria-label="Conceptual system flow"><span>Weather peripheral</span><i aria-hidden="true">&#8594;</i><span>ESP32 + FPGA</span><i aria-hidden="true">&#8594;</i><span>CRC + Packetization</span><i aria-hidden="true">&#8594;</i><span>Remote server</span></div>
-        </section>
-        <section id="components">
-          <p class="eyebrow">04 / COMPONENTS</p><h2>Hardware &amp; software</h2>
-          <ul>
-<li>Peripheral device supplying weather data.</li>
-<li>ESP32 and FPGA for the data verification system.</li>
-<li>CRC checksum computation and data packetization.</li>
-<li>Remote server for displaying the transmitted data.</li>
-</ul>
-        </section>
-        
-        
+
+
+
+
+        <section id="contributions" class="course-artifact">
+  <p class="eyebrow">02 / ECEN 320</p>
+  <h2>Detecting an outlier in hardware</h2>
+  <p>I built a UART receiver path that collects three 16-bit readings. My validator compares each pair against a tolerance selected by the sensor type. When all three agree, it averages them. If only one pair agrees, it uses that pair. If no pair agrees, it raises a fault.</p>
+  <table class="course-results">
+    <caption>Example inputs using the LiDAR tolerance of 5 counts</caption>
+    <thead><tr><th scope="col">Three readings</th><th scope="col">Expected output</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">100, 102, 104</th><td><strong>102</strong> &mdash; all three agree.</td></tr>
+      <tr><th scope="row">100, 102, 180</th><td><strong>101</strong> &mdash; exclude the outlier and average the pair.</td></tr>
+      <tr><th scope="row">100, 150, 200</th><td><strong>Fault</strong> &mdash; no pair is within tolerance.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="system" class="course-artifact">
+  <p class="eyebrow">03 / PACKET FORMAT</p>
+  <h2>Checking the data in transit</h2>
+  <p>Even a valid reading can change during transmission. I implemented a CRC-8 generator over the 16-bit value and packed the result into a 32-bit word. A receiver can recompute the CRC to check for transmission errors.</p>
+  <figure class="telemetry-packet fpga-packet">
+    <div><strong>Type</strong>8 bits</div>
+    <div><strong>Validated value</strong>16 bits</div>
+    <div><strong>CRC</strong>8 bits</div>
+    <figcaption>Packet layout from most to least significant byte.</figcaption>
+  </figure>
+  <p>I displayed the input values and assembled packet over VGA so I could inspect the result on screen. I also wrote ESP32 firmware to upload weather measurements and tested the remote server display.</p>
+  <div>
+    <figure class="document-figure project-image">
+      <a href="../images/data-verification-validation/packet-display.png"><img src="../images/data-verification-validation/packet-display.png" alt="VGA display showing the input data, encoded packet, type and length." width="580" height="660" loading="lazy"></a>
+      <figcaption>Figure 1. Comparing the input data with the transmitted 32-bit packet.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="components" class="course-artifact">
+  <p class="eyebrow">04 / ECEN 427</p>
+  <h2>Building an AXI4-Lite timer</h2>
+  <p>I implemented a <strong>32-bit AXI4-Lite slave</strong> in SystemVerilog for a programmable interval timer. Separate read and write state machines handle the bus handshakes. Byte strobes let software update selected bytes while preserving the rest of a register.</p>
+  <p>I wrote a Linux kernel driver that exposes the timer period, run control, and interrupt enable through sysfs. For example, a <strong>1 ms</strong> period becomes 1,000 microseconds &times; 100 clock cycles per microsecond, so the driver writes <strong>100,000</strong> to the delay register.</p>
+  <table class="course-results">
+    <thead><tr><th scope="col">Register offset</th><th scope="col">Hardware behavior</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>0x00</code> &middot; Control</th><td>Bit 0 runs the counter. Bit 1 enables the interrupt pulse.</td></tr>
+      <tr><th scope="row"><code>0x04</code> &middot; Delay</th><td>Sets the reload period in clock cycles. Writes below two cycles return a slave error.</td></tr>
+    </tbody>
+  </table>
+  <p>The simulation testbench covers <strong>12 scenarios</strong>, including delayed handshakes, simultaneous reads and writes, periodic interrupts, and randomized traffic.</p>
+</section>
+
         <div class="project-pagination">
           <a href="../index.html#class-projects"><span aria-hidden="true">&#8592;</span> Class projects</a>
           <a href="../class-projects/ecen-340.html">Next project <span aria-hidden="true">&#8594;</span></a>

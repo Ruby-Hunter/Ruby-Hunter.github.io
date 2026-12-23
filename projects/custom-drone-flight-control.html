@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Custom flight control software on an STM32F1 microcontroller.">
+  <meta name="description" content="I designed and built a quadcopter and wrote its STM32 flight controller. Repeated flight tests helped me trace unstable readings to vibration, filter the sensor inputs, and fine-tune the PID controls.">
   <meta name="theme-color" content="#101416">
   <title>Custom drone flight control | Blake Hill</title>
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
@@ -27,62 +27,72 @@
     <header class="document-header">
       <p class="eyebrow">PROJECT 03 / FIRMWARE</p>
       <h1>Custom drone flight control</h1>
-      <p class="document-lead">Custom flight control software on an STM32F1 microcontroller.</p>
+      <p class="document-lead">I designed and built a quadcopter and wrote its STM32 flight controller. Repeated flight tests helped me trace unstable readings to vibration, filter the sensor inputs, and fine-tune the PID controls.</p>
       <div class="repository-links" aria-label="Project source repositories"><a class="button repository-link" href="https://github.com/Ruby-Hunter/Drone_Project" target="_blank" rel="noopener noreferrer">View source on GitHub <span aria-hidden="true">&#8599;</span></a></div>
       <dl class="project-metadata">
         <div><dt>AREA</dt><dd>Firmware</dd></div>
-<div><dt>PLATFORM</dt><dd>STM32F1</dd></div>
-<div><dt>FOCUS</dt><dd>Balancing / Remote control</dd></div>
+<div><dt>PLATFORM</dt><dd>STM32F103 / C++</dd></div>
+<div><dt>FOCUS</dt><dd>PID control / Sensor filtering</dd></div>
+<div><dt>ROLE</dt><dd>Hardware and firmware</dd></div>
       </dl>
     </header>
-    
+    <figure class="document-figure project-image">
+      <a href="../images/custom-drone-flight-control/feedback-loop.svg" aria-label="Open full-size image: Remote input sets the command for the STM32F1 PID controller. PWM adjusts the motors. The MPU6050 senses the resulting motion and returns filtered measurements over I2C.">
+        <img src="../images/custom-drone-flight-control/feedback-loop.svg" alt="Remote input sets the command for the STM32F1 PID controller. PWM adjusts the motors. The MPU6050 senses the resulting motion and returns filtered measurements over I2C." width="600" height="330">
+      </a>
+      <figcaption>Flight control loop. Filtered acceleration feeds back into the motor commands.</figcaption>
+    </figure>
     <div class="document-body">
       <nav class="document-nav" aria-label="On this page">
         <a href="#overview">01 / Overview</a>
-        <a href="#contributions">02 / Contributions</a>
-        <a href="#system">03 / System outline</a>
-        <a href="#components">04 / Components</a>
-        
+
+
+
+
+        <a href="#contributions">02 / Flight testing</a>
+        <a href="#system">03 / Sensor filtering</a>
+        <a href="#components">04 / PID tuning</a>
       </nav>
       <div class="document-sections">
         <section id="overview">
           <p class="eyebrow">01 / OVERVIEW</p><h2>The project</h2>
-          <p>This project develops flight control software for drone balancing and remote control, with an STM32F1 microcontroller as the embedded platform.</p>
+          <p>I built the airframe and electronics from scratch. My goal was to have the drone respond to remote commands while continuously correcting its pitch, roll, and altitude. The hard part was deciding how much of the motion the controller sensed was actually the frame tilting.</p>
         </section>
-        <section id="contributions">
-          <p class="eyebrow">02 / CONTRIBUTIONS</p><h2>Contributions</h2>
-          <ul>
-<li>Designed the airframe and circuitry and developed STM32F1 firmware for PID balancing and remote control.</li>
-<li>Checked PWM and I2C signals with a Saleae logic analyzer, then tested the balancing algorithm in flight.</li>
-<li>Traced unstable IMU readings to vibration and combined vibration-resistant mounts with MPU6050 low-pass filtering.</li>
-</ul>
-        </section>
-        <section id="system">
-          <p class="eyebrow">03 / SYSTEM OUTLINE</p><h2>How it connects</h2>
-          <figure class="document-figure flow-figure">
-          <img src="../images/custom-drone-flight-control/feedback-loop.svg" alt="Remote input sets the command for the STM32F1 PID controller. PWM adjusts the motors. The MPU6050 senses the resulting motion and returns filtered measurements over I2C." width="600" height="330" loading="lazy">
-          <figcaption>System overview / Custom drone flight control</figcaption>
-        </figure>
-        </section>
-        <section id="components">
-          <p class="eyebrow">04 / COMPONENTS</p><h2>Hardware &amp; software</h2>
-          <ul>
-<li>STM32F1 microcontroller as the firmware platform.</li>
-<li>Flight control software for drone balancing.</li>
-<li>Remote control functionality.</li>
-</ul>
-        </section>
-        
-        <!-- Add design decisions, testing, results, and lessons learned as HTML sections here. -->
-<h2>Design decisions</h2>
-<p>Building the circuitry and airframe from scratch provided hands-on experience with sensors and STM32 firmware. Prior experience with synchronous state machines and PID control guided the choice of balancing algorithm.</p>
-<h2>Testing and results</h2>
-<p>In-flight testing exposed vibration that the earlier PWM and I2C checks had missed. Vibration-resistant mounting screws reduced the mechanical disturbance, while the MPU6050 library's low-pass filter reduced noise in the readings used for balancing.</p>
-<!-- <h2>Lessons learned</h2> -->
+
+
+
+
+        <section id="contributions" class="course-artifact">
+  <p class="eyebrow">02 / FLIGHT TESTING</p>
+  <h2>What I learned in the air</h2>
+  <p>On the bench, I used a Saleae logic analyzer to check the PWM signals going to the four motor controllers and the I2C traffic from the MPU6050. Those checks told me the electronics were communicating. Flying the drone exposed a different problem.</p>
+  <p>With the motors running, vibration reached the inertial measurement unit (IMU). A brief spike in acceleration could look like a change in tilt and cause the controller to adjust motor speeds. I went back and forth between bench checks and flight tests to see how the drone responded to each change.</p>
+</section>
+
+<section id="system" class="course-artifact">
+  <p class="eyebrow">03 / SENSOR FILTERING</p>
+  <h2>Keeping vibration out of the control loop</h2>
+  <p>I used vibration-resistant mounting screws and enabled the MPU6050's low-pass filter. In firmware, I also applied a three-sample median filter to each accelerometer axis. Taking the middle value keeps an isolated spike from dominating the next correction.</p>
+  <figure class="document-figure project-image">
+    <a href="../images/custom-drone-flight-control/accelerometer.svg"><img src="../images/custom-drone-flight-control/accelerometer.svg" width="860" height="368" loading="lazy" alt="Raw and median-filtered X-axis acceleration over 6.29 seconds from a recorded sensor test."></a>
+    <figcaption>Figure 1. One sensor recording, with 404 paired readings before and after software filtering.</figcaption>
+  </figure>
+  <p>Across <strong>4,792 samples in three recordings</strong>, the average absolute change between consecutive readings fell from 0.0180 g to 0.0082 g across the three axes. That's a <strong>54% reduction in sample-to-sample variation</strong> at the input to the controller.</p>
+</section>
+
+<section id="components" class="course-artifact">
+  <p class="eyebrow">04 / PID TUNING</p>
+  <h2>Fine-tuning the motor response</h2>
+  <p>I fine-tuned the proportional, integral, and derivative gains through repeated flights. I wanted quick corrections when the drone tilted without having it overcorrect in the opposite direction. The derivative term made filtering especially important because it responds to how quickly the error changes.</p>
+  <p>For pitch and roll, I increased the command to one pair of motors and decreased it on the other. I limited each axis's correction to <strong>&plusmn;24 &micro;s</strong> of PWM pulse width per update.</p>
+  <h3>Handling uneven sensor timing</h3>
+  <p>The LiDAR sensor doesn't always deliver a new reading on each control update. I made the altitude controller skip duplicate samples and calculate vertical speed from the elapsed time between measurements.</p>
+  <p>One unit test models a 110 mm descent over 40 ms as the microsecond timer wraps around. The expected descent rate is <strong>2.75 m/s</strong>. The test checks the motor response and verifies that processing the same sample again adds no second correction.</p>
+</section>
 
         <div class="project-pagination">
           <a href="../index.html#projects"><span aria-hidden="true">&#8592;</span> All projects</a>
-          <a href="../projects/bms-software.html">Next project <span aria-hidden="true">&#8594;</span></a>
+          <a href="../projects/airmo-drone-telemetry.html">Next project <span aria-hidden="true">&#8594;</span></a>
         </div>
       </div>
     </div>

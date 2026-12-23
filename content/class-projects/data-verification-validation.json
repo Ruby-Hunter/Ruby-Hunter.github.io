@@ -1,37 +1,40 @@
 {
   "number": "04",
-  "title": "Data verification & validation",
-  "summary": "Verifying weather data before sending it to a remote server.",
+  "title": "FPGA sensor validation and AXI4-Lite timer",
+  "summary": "I designed FPGA logic to validate sensor data and built a programmable timer with an AXI4-Lite slave interface. I also wrote the Linux driver that controls the timer.",
   "area": "Embedded & digital logic",
-  "platform": "ESP32 / FPGA",
-  "focus": "CRC / Packetization",
+  "platform": "FPGA / ESP32 / Linux",
+  "focus": "SystemVerilog / AXI4-Lite",
   "github_url": "",
-  "overview": "An ESP32 and FPGA receive weather data from a peripheral device. The system computes a CRC checksum, packetizes the data, and sends it to a remote server for display.",
-  "contributions": [
-    "Designed and built the complete weather-data verification system, including the ESP32 firmware and FPGA logic.",
-    "Implemented CRC verification and packet formatting, integrated the remote server, and tested the data path from the weather peripheral to the server display."
-  ],
-  "flow": [
-    "Weather peripheral",
-    "ESP32 + FPGA",
-    "CRC + Packetization",
-    "Remote server"
-  ],
-  "components": [
-    "Peripheral device supplying weather data.",
-    "ESP32 and FPGA for the data verification system.",
-    "CRC checksum computation and data packetization.",
-    "Remote server for displaying the transmitted data."
-  ],
+  "overview": "I used the Vivado Design Suite to simulate my SystemVerilog designs and inspect how the logic mapped onto the FPGA. In ECEn 320, I built a validator to decide which sensor readings to trust. In ECEn 427, I built a peripheral that Linux software could configure through memory-mapped registers.",
   "hero": {
-    "src": "/images/data-verification-validation/packet-display.png",
-    "alt": "Telemetry Central Packeting terminal showing input data, a packet, its type, and a 32-bit packet length.",
-    "caption": "Packet display / input data, encoded packet, type, and length",
-    "width": 580,
-    "height": 660
+    "src": "/images/data-verification-validation/vga-timing.png",
+    "width": 1401,
+    "height": 729,
+    "alt": "Vivado device view highlighting the FPGA registers that track horizontal pixel position.",
+    "caption": "ECEn 320 / VGA timing logic in Vivado. The highlighted registers track the current pixel column."
   },
   "next_project": "/class-projects/ecen-340.html",
   "repositories": [],
   "collection": "class",
-  "course": "Class project"
+  "course": "ECEn 320 / ECEn 427",
+  "role": "FPGA logic and driver development",
+  "hidden_sections": [
+    "system",
+    "components"
+  ],
+  "story_links": [
+    {
+      "id": "contributions",
+      "label": "02 / Sensor validation"
+    },
+    {
+      "id": "system",
+      "label": "03 / Packet format"
+    },
+    {
+      "id": "components",
+      "label": "04 / AXI4-Lite timer"
+    }
+  ]
 }

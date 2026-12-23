@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Methane data sent from a UAV over an RF telemetry link to a ground-station display.">
+  <meta name="description" content="I helped select and field-test a radio link for airborne methane measurements. We sustained 2 Hz telemetry and exceeded the 1 km line-of-sight requirement.">
   <meta name="theme-color" content="#101416">
   <title>AIRMO drone telemetry system | Blake Hill</title>
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
@@ -25,68 +25,74 @@
   <main id="main" class="container project-page">
     <a class="back-link" href="../index.html#projects"><span aria-hidden="true">&#8592;</span> BACK TO PROJECTS</a>
     <header class="document-header">
-      <p class="eyebrow">PROJECT 02 / DATA ACQUISITION</p>
+      <p class="eyebrow">PROJECT 04 / DATA ACQUISITION</p>
       <h1>AIRMO drone telemetry system</h1>
-      <p class="document-lead">Methane data sent from a UAV over an RF telemetry link to a ground-station display.</p>
+      <p class="document-lead">I helped select and field-test a radio link for airborne methane measurements. We sustained 2 Hz telemetry and exceeded the 1 km line-of-sight requirement.</p>
       
       <dl class="project-metadata">
         <div><dt>AREA</dt><dd>Data acquisition</dd></div>
-<div><dt>PLATFORM</dt><dd>Drone / Ground station</dd></div>
-<div><dt>FOCUS</dt><dd>Methane data / RF telemetry / Display</dd></div>
+<div><dt>PLATFORM</dt><dd>XBee SX 868 / UAV</dd></div>
+<div><dt>FOCUS</dt><dd>RF telemetry / Grafana</dd></div>
+<div><dt>ROLE</dt><dd>Radio evaluation and testing</dd></div>
       </dl>
     </header>
-    
+    <figure class="document-figure project-image">
+      <a href="../images/airmo-drone-telemetry/system-flow.svg" aria-label="Open full-size image: Methane measurements enter the UAV, travel over RF telemetry, and are displayed by the ground station.">
+        <img src="../images/airmo-drone-telemetry/system-flow.svg" alt="Methane measurements enter the UAV, travel over RF telemetry, and are displayed by the ground station." width="600" height="330">
+      </a>
+      <figcaption>Methane measurements travel directly from the aircraft to the ground station.</figcaption>
+    </figure>
     <div class="document-body">
       <nav class="document-nav" aria-label="On this page">
         <a href="#overview">01 / Overview</a>
-        <a href="#contributions">02 / Contributions</a>
-        <a href="#system">03 / System outline</a>
-        <a href="#components">04 / Components</a>
-        
+
+
+
+
+        <a href="#contributions">02 / Radio selection</a>
+        <a href="#system">03 / Ground station</a>
+        <a href="#components">04 / Field results</a>
       </nav>
       <div class="document-sections">
         <section id="overview">
           <p class="eyebrow">01 / OVERVIEW</p><h2>The project</h2>
-          <p>Methane measurements are received by the UAV and transmitted over an RF telemetry link. The ground station receives the data and displays it for monitoring.</p>
+          <p>The ground crew needed to see methane measurements on a laptop while the UAV was collecting data. The link had to work beyond 1 km in clear line of sight, and we needed to understand what happened when trees interrupted the path.</p>
         </section>
-        <section id="contributions">
-          <p class="eyebrow">02 / CONTRIBUTIONS</p><h2>Contributions</h2>
-          <ul>
-<li>Evaluated LTE for the airborne link and helped select the Digi XBee SX 868 for a direct connection to the ground station.</li>
-<li>Compared display options and selected Grafana for its database integration and configurable dashboards.</li>
-<li>Tested display latency and radio reliability with obstructions and at distances beyond 1 km.</li>
-</ul>
-        </section>
-        <section id="system">
-          <p class="eyebrow">03 / SYSTEM OUTLINE</p><h2>How it connects</h2>
-          <figure class="document-figure flow-figure">
-          <img src="../images/airmo-drone-telemetry/system-flow.svg" alt="Methane measurements enter the UAV, travel over RF telemetry, and are displayed by the ground station." width="600" height="330" loading="lazy">
-          <figcaption>System overview / AIRMO drone telemetry system</figcaption>
-        </figure>
-        </section>
-        <section id="components">
-          <p class="eyebrow">04 / COMPONENTS</p><h2>Hardware &amp; software</h2>
-          <ul>
-<li>Methane measurement data as the telemetry input.</li>
-<li>UAV receiving and transmitting the measurements.</li>
-<li>RF telemetry link between UAV and ground station.</li>
-<li>Ground-station display for the received data.</li>
-</ul>
-        </section>
-        
-        <!-- Add design decisions, testing, results, and lessons learned as HTML sections here. -->
-<h2>Design decisions</h2>
-<p>Evaluated LTE based on prior WebSocket experience. The project required a reliable, direct connection to the viewing laptop. The team selected the Digi XBee SX 868 for its European operating band, link reliability, and straightforward software interface.</p>
-<br>
-<p>Compared a custom React display with existing graphing tools. Selected Grafana for its configurable dashboards and database integration.</p>
-<h2>Testing and results</h2>
-<p>Tested the data rate, display and database latency, and RF reliability at different distances and with obstructions. Within the regional RF constraints, the link sustained a reliable packet rate of 2 Hz. It worked behind small obstructions such as trees up to 300 m away and exceeded the 1 km line-of-sight requirement.</p>
-<!-- <h2>Lessons learned</h2> -->
-<!-- Explain what you would improve or do differently next time. -->
+
+
+
+
+        <section id="contributions" class="course-artifact">
+  <p class="eyebrow">02 / RADIO SELECTION</p>
+  <h2>Choosing a direct radio link</h2>
+  <p>I evaluated LTE based on my experience streaming vehicle data over WebSockets. For AIRMO, the receiver was already in the field with the aircraft. A direct radio link could send readings straight to that laptop without depending on cellular coverage.</p>
+  <p>I helped the team select the Digi XBee SX 868. I weighed the European operating band, the range requirement, and how easily the radio could connect to our software.</p>
+</section>
+
+<section id="system" class="course-artifact">
+  <p class="eyebrow">03 / GROUND STATION</p>
+  <h2>Displaying methane measurements</h2>
+  <p>I compared building a custom React display with configuring an existing dashboard. I chose Grafana because it could query the measurement database directly and let us change the plots without rewriting the interface.</p>
+  <p>I tested the delay through the database and display alongside the radio link. That distinction mattered because a packet could reach the laptop on time while the plotted value still lagged behind.</p>
+</section>
+
+<section id="components" class="course-artifact">
+  <p class="eyebrow">04 / FIELD RESULTS</p>
+  <h2>Testing range and obstructions</h2>
+  <p>I tested reception at different distances, both with a clear path and with small obstructions such as trees between the radios.</p>
+  <table class="course-results">
+    <thead><tr><th scope="col">Field test</th><th scope="col">Observed result</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Line of sight</th><td>Maintained communication <strong>beyond 1 km</strong>, exceeding the range requirement.</td></tr>
+      <tr><th scope="row">Small obstructions</th><td>Received measurements at distances up to <strong>300 m</strong> with trees in the path.</td></tr>
+      <tr><th scope="row">Telemetry rate</th><td>Sustained <strong>2 Hz</strong>, or one update every half second.</td></tr>
+    </tbody>
+  </table>
+</section>
 
         <div class="project-pagination">
           <a href="../index.html#projects"><span aria-hidden="true">&#8592;</span> All projects</a>
-          <a href="../projects/custom-drone-flight-control.html">Next project <span aria-hidden="true">&#8594;</span></a>
+          <a href="../projects/inverter.html">Next project <span aria-hidden="true">&#8594;</span></a>
         </div>
       </div>
     </div>

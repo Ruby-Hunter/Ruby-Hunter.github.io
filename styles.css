@@ -178,6 +178,51 @@ h3 a span { font: 20px var(--mono); color: var(--accent); }
 .course-results th, .course-results td { padding: 10px; border-bottom: 1px solid var(--border); text-align: left; }
 .course-results thead { background: var(--panel); color: var(--text); }
 .course-results tbody th { font-weight: 400; }
+/* Keep the project summary and test evidence visible together. */
+.project-page:has(.course-artifact) .project-metadata {
+  grid-template-columns: repeat(auto-fit, minmax(136px, 1fr));
+  gap: 16px;
+  margin-block: 24px;
+  padding-block: 18px;
+}
+.document-sections { min-width: 0; }
+@media (min-width: 760px) {
+  .course-artifact .project-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .course-artifact .project-gallery > figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+.course-artifact > div > .document-figure { margin: 18px auto 0; max-width: 620px; }
+.course-artifact pre { overflow-x: auto; padding: 16px; background: var(--panel); font: 14px/1.6 var(--mono); }
+.course-results th, .course-results td { vertical-align: top; font-variant-numeric: tabular-nums; }
+.course-results th:first-child { width: 36%; }
+.course-results strong { color: var(--accent); }
+@media (min-width: 1001px) {
+  .project-page:has(.course-artifact) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 36px 48px;
+  }
+  .project-page:has(.course-artifact) > :is(.back-link, .document-body) { grid-column: 1 / -1; }
+  .project-page:has(.course-artifact) .document-header { margin: 0; align-self: center; }
+  .project-page:has(.course-artifact) h1 { font-size: clamp(40px, 4vw, 54px); text-wrap: balance; }
+  .project-page:has(.course-artifact) > .project-image { align-self: center; margin: 0; }
+  .project-page:has(.course-artifact) .project-metadata { margin-bottom: 0; }
+}
+/* Live telemetry measurements and packet layout. */
+.telemetry-packet, .telemetry-latency { margin-block: 24px; font-variant-numeric: tabular-nums; }
+.telemetry-packet { display: grid; grid-template-columns: 2fr 1fr 2fr; gap: 3px; }
+.fpga-packet { grid-template-columns: 1fr 2fr 1fr; }
+.telemetry-packet div { background: #203a38; text-align: center; padding: 16px 4px; color: var(--muted); font: 14px/1.6 var(--mono); }
+.telemetry-packet div:nth-child(2) { background: #253448; }
+.telemetry-packet strong { display: block; color: var(--text); }
+.telemetry-packet figcaption { grid-column: 1 / -1; margin-top: 6px; color: var(--muted); font: 13px/1.5 var(--mono); }
+.telemetry-latency { background: var(--panel); border: 1px solid var(--border); padding: clamp(12px, 3vw, 26px); }
+.telemetry-latency figcaption { font-weight: 600; }
+.telemetry-latency div { display: grid; grid-template-columns: 5em 1fr 6em; align-items: center; gap: 12px; margin-top: 14px; font-size: clamp(13px, 2vw, 16px); }
+.telemetry-latency span { background: var(--border); }
+.telemetry-latency i { display: block; height: 12px; background: var(--muted); }
+.telemetry-latency strong { text-align: right; }
+.telemetry-latency div:last-child i { background: var(--accent); }
+.telemetry-latency div:last-child strong { color: var(--accent); }
 /* Responsive layout and reduced motion. */
 @media (max-width: 1000px) {
   .container { width: calc(100% - 64px); }

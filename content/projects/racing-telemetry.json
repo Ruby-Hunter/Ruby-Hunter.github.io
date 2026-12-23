@@ -1,29 +1,11 @@
 {
-  "number": "01",
-  "title": "BYU Racing Live Telemetry & Data Analysis",
-  "summary": "Live CAN and GPS telemetry, visualization, and analysis for BYU Racing's Formula SAE car.",
-  "area": "Telemetry & Data, Systems Engineering",
-  "platform": "Embedded Linux and AWS EC2",
-  "focus": "CAN / GPS / Data Transfer / Web analytics",
-  "github_url": "https://github.com/BYU-Racing/AVA-02",
-  "overview": "Vehicle CAN data and GPS measurements feed a Raspberry Pi through a CAN HAT and GPS module. An LTE HAT streams CAN and corrected GPS data over WebSocket to the AVA web application. FastAPI handles the backend and CANDB conversion, React displays live data, and PostgreSQL stores data for later analysis.",
-  "contributions": [
-    "Built the FastAPI backend and deployed it on AWS EC2. Implemented decoding for saved-data analysis and exposed GPS status to the dashboard.",
-    "Authored the CAN DBC definitions and wrote the Raspberry Pi telemetry application, including CAN decoding, signal-ID mapping, and most of the GPS code.",
-    "Tested the complete system with the team, measuring connection reliability and CAN-to-display latency. Other team members handled systemd setup and LTE connection testing."
-  ],
-  "components": [
-    "Raspberry Pi with LTE HAT, CAN HAT, and GPS module.",
-    "Raspberry Pi base station with GPS module for RTK GPS corrections.",
-    "FastAPI backend and CANDB for data conversion.",
-    "React frontend for live visualization and saved-data analysis.",
-    "PostgreSQL database for data storage.",
-    "Self-defined CAN IDs and CANDB file for CAN parsing on embedded and web systems."
-  ],
-  "diagram": {
-    "src": "/images/racing-telemetry/system-flow.svg",
-    "alt": "CAN and GPS are received by a Raspberry Pi; LTE connects to FastAPI, React displays live data, PostgreSQL saves data for analysis, and an RTK base supplies GPS corrections."
-  },
+  "number": "02",
+  "title": "BYU Racing live telemetry",
+  "summary": "I wrote the C++ CAN reader and telemetry sender for the car's Raspberry Pi and built the FastAPI backend. Our team cut the delay from the car's CAN bus to the dashboard from about 2 seconds to under 250 ms.",
+  "area": "Telemetry and data",
+  "platform": "Raspberry Pi 4 / AWS EC2",
+  "focus": "C++ / Python / CAN",
+  "overview": "During Formula SAE testing, BYU Racing needed to see what the car was doing while it was still on track. We set a 500 ms limit from a CAN message on the car to a plotted value on the dashboard. We also needed to review each drive afterward.",
   "hero": {
     "src": "/images/racing-telemetry/ava.png",
     "alt": "AVA-02 Advanced Vehicle Analytics title above a rendering of the BYU Racing Formula SAE car.",
@@ -31,16 +13,7 @@
     "width": 522,
     "height": 475
   },
-  "images": [
-    {
-      "src": "/images/racing-telemetry/block-diagram.png",
-      "alt": "Detailed BYU Racing architecture linking car CAN lines and GPS to Raspberry Pi, LTE, RTK corrections, FastAPI, React, and PostgreSQL.",
-      "caption": "Detailed telemetry architecture / onboard acquisition, RTK corrections, live data, and saved-data analysis",
-      "width": 1357,
-      "height": 681
-    }
-  ],
-  "next_project": "/projects/airmo-drone-telemetry.html",
+  "next_project": "/projects/custom-drone-flight-control.html",
   "repositories": [
     {
       "label": "AVA-02 web app",
@@ -53,6 +26,25 @@
     {
       "label": "CAN DBC",
       "url": "https://github.com/BYU-Racing/CAN_DBC"
+    }
+  ],
+  "role": "Vehicle software and backend",
+  "hidden_sections": [
+    "system",
+    "components"
+  ],
+  "story_links": [
+    {
+      "id": "contributions",
+      "label": "02 / Onboard software"
+    },
+    {
+      "id": "system",
+      "label": "03 / Data analysis"
+    },
+    {
+      "id": "testing",
+      "label": "04 / Testing and results"
     }
   ]
 }

@@ -1,0 +1,48 @@
+<section id="contributions" class="course-artifact">
+  <p class="eyebrow">02 / ECEN 320</p>
+  <h2>Detecting an outlier in hardware</h2>
+  <p>I built a UART receiver path that collects three 16-bit readings. My validator compares each pair against a tolerance selected by the sensor type. When all three agree, it averages them. If only one pair agrees, it uses that pair. If no pair agrees, it raises a fault.</p>
+  <table class="course-results">
+    <caption>Example inputs using the LiDAR tolerance of 5 counts</caption>
+    <thead><tr><th scope="col">Three readings</th><th scope="col">Expected output</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">100, 102, 104</th><td><strong>102</strong> &mdash; all three agree.</td></tr>
+      <tr><th scope="row">100, 102, 180</th><td><strong>101</strong> &mdash; exclude the outlier and average the pair.</td></tr>
+      <tr><th scope="row">100, 150, 200</th><td><strong>Fault</strong> &mdash; no pair is within tolerance.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="system" class="course-artifact">
+  <p class="eyebrow">03 / PACKET FORMAT</p>
+  <h2>Checking the data in transit</h2>
+  <p>Even a valid reading can change during transmission. I implemented a CRC-8 generator over the 16-bit value and packed the result into a 32-bit word. A receiver can recompute the CRC to check for transmission errors.</p>
+  <figure class="telemetry-packet fpga-packet">
+    <div><strong>Type</strong>8 bits</div>
+    <div><strong>Validated value</strong>16 bits</div>
+    <div><strong>CRC</strong>8 bits</div>
+    <figcaption>Packet layout from most to least significant byte.</figcaption>
+  </figure>
+  <p>I displayed the input values and assembled packet over VGA so I could inspect the result on screen. I also wrote ESP32 firmware to upload weather measurements and tested the remote server display.</p>
+  <div>
+    <figure class="document-figure project-image">
+      <a href="../images/data-verification-validation/packet-display.png"><img src="../images/data-verification-validation/packet-display.png" alt="VGA display showing the input data, encoded packet, type and length." width="580" height="660" loading="lazy"></a>
+      <figcaption>Figure 1. Comparing the input data with the transmitted 32-bit packet.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="components" class="course-artifact">
+  <p class="eyebrow">04 / ECEN 427</p>
+  <h2>Building an AXI4-Lite timer</h2>
+  <p>I implemented a <strong>32-bit AXI4-Lite slave</strong> in SystemVerilog for a programmable interval timer. Separate read and write state machines handle the bus handshakes. Byte strobes let software update selected bytes while preserving the rest of a register.</p>
+  <p>I wrote a Linux kernel driver that exposes the timer period, run control, and interrupt enable through sysfs. For example, a <strong>1 ms</strong> period becomes 1,000 microseconds &times; 100 clock cycles per microsecond, so the driver writes <strong>100,000</strong> to the delay register.</p>
+  <table class="course-results">
+    <thead><tr><th scope="col">Register offset</th><th scope="col">Hardware behavior</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>0x00</code> &middot; Control</th><td>Bit 0 runs the counter. Bit 1 enables the interrupt pulse.</td></tr>
+      <tr><th scope="row"><code>0x04</code> &middot; Delay</th><td>Sets the reload period in clock cycles. Writes below two cycles return a slave error.</td></tr>
+    </tbody>
+  </table>
+  <p>The simulation testbench covers <strong>12 scenarios</strong>, including delayed handshakes, simultaneous reads and writes, periodic interrupts, and randomized traffic.</p>
+</section>

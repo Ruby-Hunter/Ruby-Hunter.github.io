@@ -3,12 +3,12 @@
   "collection": "class",
   "course": "ECEn 340",
   "title": "Electronic Circuit Design",
-  "summary": "Design and bench verification of a laser tag receiver and LED transmitter, from ngspice simulation and breadboard prototyping to a two-layer PCB.",
+  "summary": "Designed and tested a laser tag receiver and LED transmitter. The weakest received tone exceeded peak noise by 377 mV.",
   "area": "Electronic circuit design",
   "platform": "Analog circuits",
   "focus": "Active filters / PCB design / bench testing",
   "repositories": [],
-  "overview": "The laser tag receiver converts modulated light into an electrical signal using a photodiode and four filters. A companion LED driver supplies the transmitter on the same two-layer board.",
+  "overview": "In ECEn 340, I designed a two-layer board that could both send and receive laser tag signals. Each player transmits a different tone by pulsing an LED. On the receiving end, a BPW34 photodiode converts light into a weak electrical signal. My challenge was to amplify the player tones while filtering out changes in ambient light and high-frequency interference.",
   "components": [],
   "hero": {
     "src": "/images/ecen-340/board-3d-revised.png",
@@ -19,12 +19,21 @@
   },
   "next_project": "/class-projects/data-verification-validation.html",
   "story_links": [
-    { "id": "contributions", "label": "02 / Contributions and Design Journey" },
-    { "id": "op-amp-gbw", "label": "03 / Op-amp bandwidth" },
-    { "id": "receiver-simulation", "label": "04 / Simulation and breadboard" },
-    { "id": "pcb-schematic", "label": "05 / PCB schematic" },
-    { "id": "pcb-layout", "label": "06 / PCB layout and 3D" },
-    { "id": "bench-test", "label": "07 / Bench testing" }
+    {
+      "id": "contributions",
+      "label": "02 / Design journey"
+    },
+    {
+      "id": "design",
+      "label": "03 / Circuit revisions"
+    },
+    {
+      "id": "bench-test",
+      "label": "04 / Bench testing"
+    }
   ],
-  "hidden_sections": ["system", "components"]
+  "hidden_sections": [
+    "system",
+    "components"
+  ]
 }

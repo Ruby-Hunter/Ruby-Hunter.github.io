@@ -1,27 +1,38 @@
 {
-  "number": "02",
+  "number": "04",
   "title": "AIRMO drone telemetry system",
-  "summary": "Methane data sent from a UAV over an RF telemetry link to a ground-station display.",
+  "summary": "I helped select and field-test a radio link for airborne methane measurements. We sustained 2 Hz telemetry and exceeded the 1 km line-of-sight requirement.",
   "area": "Data acquisition",
-  "platform": "Drone / Ground station",
-  "focus": "Methane data / RF telemetry / Display",
+  "platform": "XBee SX 868 / UAV",
+  "focus": "RF telemetry / Grafana",
   "github_url": "",
-  "overview": "Methane measurements are received by the UAV and transmitted over an RF telemetry link. The ground station receives the data and displays it for monitoring.",
-  "contributions": [
-    "Evaluated LTE for the airborne link and helped select the Digi XBee SX 868 for a direct connection to the ground station.",
-    "Compared display options and selected Grafana for its database integration and configurable dashboards.",
-    "Tested display latency and radio reliability with obstructions and at distances beyond 1 km."
-  ],
-  "components": [
-    "Methane measurement data as the telemetry input.",
-    "UAV receiving and transmitting the measurements.",
-    "RF telemetry link between UAV and ground station.",
-    "Ground-station display for the received data."
-  ],
-  "diagram": {
+  "overview": "The ground crew needed to see methane measurements on a laptop while the UAV was collecting data. The link had to work beyond 1 km in clear line of sight, and we needed to understand what happened when trees interrupted the path.",
+  "next_project": "/projects/inverter.html",
+  "repositories": [],
+  "hero": {
     "src": "/images/airmo-drone-telemetry/system-flow.svg",
-    "alt": "Methane measurements enter the UAV, travel over RF telemetry, and are displayed by the ground station."
+    "alt": "Methane measurements enter the UAV, travel over RF telemetry, and are displayed by the ground station.",
+    "width": 600,
+    "height": 330,
+    "caption": "Methane measurements travel directly from the aircraft to the ground station."
   },
-  "next_project": "/projects/custom-drone-flight-control.html",
-  "repositories": []
+  "role": "Radio evaluation and testing",
+  "hidden_sections": [
+    "system",
+    "components"
+  ],
+  "story_links": [
+    {
+      "id": "contributions",
+      "label": "02 / Radio selection"
+    },
+    {
+      "id": "system",
+      "label": "03 / Ground station"
+    },
+    {
+      "id": "components",
+      "label": "04 / Field results"
+    }
+  ]
 }

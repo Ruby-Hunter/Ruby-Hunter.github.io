@@ -13,5 +13,5 @@
   <text x="362" y="95" text-anchor="middle" font-family="Consolas, monospace" fill="#a6b9ba" font-size="10">RF TELEMETRY</text>
   <g fill="none" stroke="#658594"><path d="M40 225H305V260H40Z"/><path d="M420 225H565V260H420Z"/></g>
   <g font-family="Consolas, monospace" text-anchor="middle" fill="#a6b9ba" font-size="10"><text x="172" y="247">AIRBORNE / DATA ACQUISITION</text><text x="492" y="247">GROUND / LIVE DATA</text></g>
-  <g font-family="Consolas, monospace" font-size="10" fill="#a6b9ba" letter-spacing="1"><text x="25" y="30">02 / AIRMO TELEMETRY</text><text x="25" y="310">METHANE MEASUREMENTS TO A GROUND-STATION DISPLAY</text></g>
+  <g font-family="Consolas, monospace" font-size="10" fill="#a6b9ba" letter-spacing="1"><text x="25" y="30">04 / AIRMO TELEMETRY</text><text x="25" y="310">METHANE MEASUREMENTS TO A GROUND-STATION DISPLAY</text></g>
 </svg>

@@ -1,26 +1,38 @@
 {
   "number": "03",
   "title": "Custom drone flight control",
-  "summary": "Custom flight control software on an STM32F1 microcontroller.",
+  "summary": "I designed and built a quadcopter and wrote its STM32 flight controller. Repeated flight tests helped me trace unstable readings to vibration, filter the sensor inputs, and fine-tune the PID controls.",
   "area": "Firmware",
-  "platform": "STM32F1",
-  "focus": "Balancing / Remote control",
+  "platform": "STM32F103 / C++",
+  "focus": "PID control / Sensor filtering",
   "github_url": "https://github.com/Ruby-Hunter/Drone_Project",
-  "overview": "This project develops flight control software for drone balancing and remote control, with an STM32F1 microcontroller as the embedded platform.",
-  "contributions": [
-    "Designed the airframe and circuitry and developed STM32F1 firmware for PID balancing and remote control.",
-    "Checked PWM and I2C signals with a Saleae logic analyzer, then tested the balancing algorithm in flight.",
-    "Traced unstable IMU readings to vibration and combined vibration-resistant mounts with MPU6050 low-pass filtering."
-  ],
-  "diagram": {
+  "overview": "I built the airframe and electronics from scratch. My goal was to have the drone respond to remote commands while continuously correcting its pitch, roll, and altitude. The hard part was deciding how much of the motion the controller sensed was actually the frame tilting.",
+  "next_project": "/projects/airmo-drone-telemetry.html",
+  "repositories": [],
+  "hero": {
     "src": "/images/custom-drone-flight-control/feedback-loop.svg",
-    "alt": "Remote input sets the command for the STM32F1 PID controller. PWM adjusts the motors. The MPU6050 senses the resulting motion and returns filtered measurements over I2C."
+    "alt": "Remote input sets the command for the STM32F1 PID controller. PWM adjusts the motors. The MPU6050 senses the resulting motion and returns filtered measurements over I2C.",
+    "width": 600,
+    "height": 330,
+    "caption": "Flight control loop. Filtered acceleration feeds back into the motor commands."
   },
-  "components": [
-    "STM32F1 microcontroller as the firmware platform.",
-    "Flight control software for drone balancing.",
-    "Remote control functionality."
+  "role": "Hardware and firmware",
+  "hidden_sections": [
+    "system",
+    "components"
   ],
-  "next_project": "/projects/bms-software.html",
-  "repositories": []
+  "story_links": [
+    {
+      "id": "contributions",
+      "label": "02 / Flight testing"
+    },
+    {
+      "id": "system",
+      "label": "03 / Sensor filtering"
+    },
+    {
+      "id": "components",
+      "label": "04 / PID tuning"
+    }
+  ]
 }

@@ -102,7 +102,7 @@ def render_project(project, story, template):
     images = project.get("images", [])
     if images:
         figures = "\n".join(image_figure(image) for image in images)
-        gallery = f'''<section id="gallery">
+        gallery = f'''        <section id="gallery">
           <p class="eyebrow">{section_numbers['gallery']} / PROJECT IMAGES</p><h2>A closer look</h2>
           <div class="project-gallery">{figures}</div>
         </section>'''
@@ -120,7 +120,7 @@ def render_project(project, story, template):
         repository_links=repository_buttons(project),
         hero=image_figure(project["hero"], lazy=False) if project.get("hero") else "",
         overview=paragraphs(project["overview"]),
-        gallery_link=f'<a href="#gallery">{section_numbers["gallery"]} / Project images</a>' if images else "",
+        gallery_link=f'        <a href="#gallery">{section_numbers["gallery"]} / Project images</a>' if images else "",
         story_links="".join(
             f'\n        <a href="#{escape(link["id"], quote=True)}">{escape(link["label"])}</a>'
             for link in project.get("story_links", [])

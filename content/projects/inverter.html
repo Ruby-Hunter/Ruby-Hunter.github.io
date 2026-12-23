@@ -1,9 +1,36 @@
-<!-- Add design decisions, testing, results, and lessons learned as HTML sections here. -->
-<h2>Design decisions</h2>
-<p>The team set out to build a motor inverter from scratch for the Cascadia Motion CM200DX motor controller project. High-current power transfer drove decisions about trace width, component ratings, and heat dissipation.</p>
-<br>
-<p>The first half-bridge board used two high-power MOSFETs on each switching side to meet the current requirement, with heat sinking on the back of the board.</p>
-<br>
-<p>The team isolated the gate driver from the microcontroller with an optocoupler and separate ground to protect the control circuitry during a fault.</p>
-<br>
-<p>Prior STM32 experience shortened firmware development. The team chose FreeRTOS to schedule motor control, ADC sampling, synthesis, and CAN communication.</p>
+<section id="contributions" class="course-artifact">
+  <p class="eyebrow">02 / MCU SELECTION</p>
+  <h2>Choosing the controller</h2>
+  <p>Each half-bridge needs coordinated high-side and low-side switching. I chose the STM32G474 because its advanced timers support complementary outputs, adjustable dead time, and a hardware break input. Its ADCs can also transfer samples directly to memory while the CPU works on the next motor command.</p>
+  <p>Our team designed the power board and isolated the gate driver from the microcontroller. I worked on the firmware side of that interface, mapping the timer channels to the board's PWM inputs.</p>
+</section>
+
+<section id="system" class="course-artifact">
+  <p class="eyebrow">03 / PWM PROTOTYPE</p>
+  <h2>Generating three phases</h2>
+  <p>To develop the waveform generator independently of the resolver, I used a simulated electrical angle. I calculated three sine references spaced <strong>120&deg; apart</strong> and converted them to timer compare values. I ramped up the modulation gradually during startup.</p>
+  <table class="course-results">
+    <thead><tr><th scope="col">Peripheral</th><th scope="col">Prototype implementation</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">TIM1</th><td>Configured <strong>three complementary pairs</strong> for six PWM outputs.</td></tr>
+      <tr><th scope="row">ADC and DMA</th><td>Calibrated the ADC and started sampling into a memory buffer.</td></tr>
+      <tr><th scope="row">UART</th><td>Set up a diagnostic report of the latest ADC sample every <strong>100 ms</strong>.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="components" class="course-artifact">
+  <p class="eyebrow">04 / INTEGRATION</p>
+  <h2>Adding rotor position feedback</h2>
+  <p>The next step is to synchronize switching with the rotor. In our capstone firmware, the control calculation reads the resolver angle and torque request, limits the modulation index, and computes phase references. Closed-loop operation still needs validation on the motor.</p>
+  <div id="gallery" class="project-gallery">
+    <figure class="document-figure project-image">
+      <a href="../images/inverter/system-flow.svg"><img src="../images/inverter/system-flow.svg" alt="Planned signal path from timer outputs through the inverter and motor, with the resolver returning rotor position." width="600" height="330" loading="lazy"></a>
+      <figcaption>Figure 1. Planned resolver feedback loop.</figcaption>
+    </figure>
+    <figure class="document-figure project-image">
+      <a href="../images/inverter/pinout.png"><img src="../images/inverter/pinout.png" alt="STM32G474 pin assignments highlighting TIM1 and complementary outputs." width="861" height="931" loading="lazy"></a>
+      <figcaption>Figure 2. STM32G474 timer and debug pins.</figcaption>
+    </figure>
+  </div>
+</section>

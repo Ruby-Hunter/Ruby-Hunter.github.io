@@ -1,0 +1,72 @@
+<section id="contributions" class="course-artifact">
+  <p class="eyebrow">02 / CONTRIBUTIONS</p>
+  <h2>Leading the firmware team</h2>
+  <p>With two months to work, I needed a way for us to develop different parts of the firmware in parallel. I organized the work around module communication, CAN messaging and state control, and cell balancing and fault detection. I took on persistent logging myself.</p>
+  <p>I separated the hardware drivers from the control logic so the team could test how the BMS responds to a fault without a physical battery pack. The same code that checks voltages and temperatures from the LTC6811 monitors can run against simulated readings.</p>
+  <figure id="software-architecture" class="document-figure project-image">
+    <a href="../images/bms-software/software-architecture.svg"><img src="../images/bms-software/software-architecture.svg" width="1200" height="536" alt="Planned five-task FreeRTOS design. Battery readings feed control and logging. Control outputs trigger shutdown on fault. Error logging sends fault reports through the CAN TX buffer to the bus. The logger writes to flash and queues CAN frames."></a>
+    <figcaption>Planned FreeRTOS architecture. Dashed arrows show scheduling, solid arrows show data and control flow.</figcaption>
+  </figure>
+  <div id="system">
+    <h3>Hardware connections and pinout</h3>
+    <div class="project-gallery">
+      <figure class="document-figure project-image">
+        <a href="../images/bms-software/board-interfaces.svg"><img src="../images/bms-software/board-interfaces.svg" width="600" height="330" loading="lazy" alt="An LTC6820 links the master to nine daisy-chained monitors, one per 12S4P module."></a>
+        <figcaption>One STM32 connects to nine LTC6811 monitors over isoSPI.</figcaption>
+      </figure>
+      <figure id="components" class="document-figure project-image">
+        <a href="../images/bms-software/pinout.png"><img src="../images/bms-software/pinout.png" width="928" height="918" loading="lazy" alt="STM32G474RE pin assignments for CAN, SPI and Quad-SPI."></a>
+        <figcaption>STM32G474RE peripheral assignments.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="flash" class="course-artifact">
+  <p class="eyebrow">03 / PERSISTENT LOGGING</p>
+  <h2>Resuming after a restart</h2>
+  <p>I wanted us to be able to look back at battery conditions before a shutdown. I wrote a C++ logger that stores a timestamp, voltage and temperature extremes, and peak current in each <strong>32-byte record</strong>. It erases the 8 MiB NOR flash one 4 KiB sector at a time.</p>
+  <div>
+    <h3>Flash recovery code and restart trace</h3>
+    <p>If a write fails, advancing the address would leave a gap in the log. I save the record address only after the write succeeds. At startup, I check two copies of that address before calculating where to write next.</p>
+    <pre><code>if (last_data_addr.lastWrittenAddr != last_data_addr.checksum) {
+  return false;
+}
+
+curDataAddr  = last_data_addr.lastWrittenAddr;
+nextDataAddr = next_data_addr(curDataAddr);</code></pre>
+    <p><a href="https://github.com/BYU-Racing/BMS_2027/blob/ava_branch/devices/flash_chip/flash.cpp#L51">View C++ flash manager</a></p>
+    <figure class="document-figure project-image">
+      <a href="../images/bms-software/sitl-flash.png"><img src="../images/bms-software/sitl-flash.png" width="1680" height="1638" loading="lazy" alt="Flash simulation at 2.500 seconds showing the recovered record and the next session address."></a>
+      <figcaption>Restart at 2.50 s. Last record 0x28E0, next write 0x2900.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="sitl" class="course-artifact">
+  <p class="eyebrow">04 / SITL RESULTS</p>
+  <h2>Fault injection and recovery</h2>
+  <p>We used software-in-the-loop (SITL) tests to inject faults and trace the firmware response one control step at a time. For the flash test, we deliberately enabled write protection while the logger kept trying to save records.</p>
+  <table class="course-results">
+    <thead><tr><th scope="col">Simulated fault or event</th><th scope="col">What the firmware did</th></tr></thead>
+    <tbody>
+      <tr>
+        <th scope="row">Overtemperature<br>Module 5 at 75&nbsp;&deg;C</th>
+        <td>When one sensor reached 75&nbsp;&deg;C, the controller entered the fault state and requested shutdown in the same <strong>10&nbsp;ms control step</strong>.</td>
+      </tr>
+      <tr>
+        <th scope="row">Flash write protection<br>500&nbsp;ms</th>
+        <td>The logger correctly reported <strong>all 50 blocked writes as failures</strong>. It kept the last valid address and wrote to the next slot as soon as protection cleared.</td>
+      </tr>
+      <tr>
+        <th scope="row">Logger restart<br>At 2.5&nbsp;s</th>
+        <td>The logger recovered the last record at <code>0x28E0</code> and wrote the next record at <code>0x2900</code>, exactly <strong>32&nbsp;bytes</strong> later. It skipped no slots and preserved the previous record.</td>
+      </tr>
+      <tr>
+        <th scope="row">CAN transmission stall<br>1.6&nbsp;s</th>
+        <td>The transmit buffer filled with 15 frames. It rejected the 16th to avoid overwriting queued data. When transmission resumed, it sent <strong>all 15 frames in order</strong>.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p><a href="https://github.com/BYU-Racing/BMS_2027/blob/ava_branch/tests/sitl_sim/scenarios.cpp">View SITL test scenarios</a></p>
+</section>

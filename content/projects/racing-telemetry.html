@@ -1,15 +1,43 @@
-<!-- Add design decisions, testing, results, and lessons learned as HTML sections here. -->
-<h2>Design decisions</h2>
-<p>The analytics website originally ran on a Raspberry Pi at home. The team moved it to AWS EC2 for more reliable access and used Docker to keep development and production environments consistent.</p>
-<br>
-<p>To give the car a direct cloud connection, the team replaced the LoRa telemetry link with a Raspberry Pi 4, an LTE HAT for transmission, and a CAN HAT for vehicle data.</p>
-<br>
-<p>The team chose C++ for CAN and GPS acquisition to reuse the existing CAN code and simplify bit-level packet handling.</p>
-<h2>Testing and results</h2>
-<h4>Connection Tests</h4>
-<p>The team tested the full system indoors while stationary and then in a vehicle outdoors, measuring packet rate, connection reliability, and downtime. After verifying that the Pi networking and LTE link were stable, the team traced dropped connections to the reconnect logic.</p>
-<br>
-<h4>Data Display Delay</h4>
-<p>Smaller packets and a different graphing library reduced the measured CAN-to-display delay from about 2 seconds to under 250 ms, meeting the 500 ms target.</p>
-<h2>Lessons learned</h2>
-<p>Testing showed that a reliable connection to the car took priority over a direct cloud link. A future design would send telemetry over RF to a ground station, which would forward it to the website.</p>
+<section id="contributions" class="course-artifact">
+  <p class="eyebrow">02 / CONTRIBUTIONS</p>
+  <h2>Reading the car's CAN buses</h2>
+  <p>I wrote the CAN acquisition and transmission code in C++ for embedded Linux. On the Raspberry Pi 4, separate threads read the two CAN buses and the GPS receiver. I used a shared queue so the readers could keep collecting measurements while the sender handled WebSocket traffic over LTE.</p>
+  <h3>Turning raw bytes into motor speed</h3>
+  <p>I wrote the CAN database (DBC) definitions that tell the software how to interpret each frame. For example, inverter message <strong>165</strong> carries four measurements. My decoder reads bits 16 through 31 as a signed integer to get motor speed in RPM.</p>
+  <p>I mapped each message ID and signal name to a numeric ID. In my <a href="https://github.com/BYU-Racing/AVA_Sender/blob/pi_decode_branch/include/globals.hpp#L36">10-byte sender format</a>, that ID takes just two bytes. A compile-time check catches any change to the packet size.</p>
+  <figure id="components" class="telemetry-packet">
+    <div><strong>Timestamp</strong>4 bytes</div>
+    <div><strong>Signal ID</strong>2 bytes</div>
+    <div><strong>Value</strong>4 bytes</div>
+    <figcaption>One decoded signal in the Raspberry Pi sender.</figcaption>
+  </figure>
+  <p>I wrote most of the GPS code on the Raspberry Pi and made GPS status available through the FastAPI backend. My teammates built the GPS features in the React dashboard. A separate base station supplied real-time kinematic (RTK) corrections.</p>
+</section>
+
+<section id="system" class="course-artifact">
+  <p class="eyebrow">03 / DATA ANALYSIS</p>
+  <h2>Live monitoring and saved drives</h2>
+  <p>We replaced the LoRa link with an LTE connection so the car could stream directly to the web application. I built the FastAPI backend and moved it from a Raspberry Pi at home to AWS EC2. We used Docker to keep the development and deployment environments consistent.</p>
+  <figure id="gallery" class="document-figure project-image">
+    <a href="../images/racing-telemetry/block-diagram.png"><img src="../images/racing-telemetry/block-diagram.png" width="1357" height="681" loading="lazy" alt="Vehicle CAN and corrected GPS data travel over LTE to FastAPI, which serves a React dashboard and stores drives in PostgreSQL."></a>
+    <figcaption>Figure 1. Vehicle data, GPS corrections, and the two paths for live and recorded telemetry.</figcaption>
+  </figure>
+  <p>For post-drive analysis, I wrote a <a href="https://github.com/BYU-Racing/AVA-02/blob/blake_dev_branch/Backend/services/can_decoder.py#L52">saved-drive decoder</a> that turns stored CAN frames into named signals. If a frame fails to decode, the backend records the error on that sample and continues processing the rest of the drive.</p>
+</section>
+
+<section id="testing" class="course-artifact">
+  <p class="eyebrow">04 / TESTING AND RESULTS</p>
+  <h2>From two seconds to under 250 ms</h2>
+  <p>I tested the complete system with the team, first indoors with the vehicle stationary and then outdoors in a moving vehicle. We tracked packet rate, downtime, and the time it took a CAN signal to appear on the dashboard.</p>
+  <figure class="telemetry-latency">
+    <figcaption>CAN-to-display latency</figcaption>
+    <div>Original<span><i style="width:100%"></i></span><strong>~2,000 ms</strong></div>
+    <div>Target<span><i style="width:25%"></i></span><strong>500 ms</strong></div>
+    <div>Revised<span><i style="width:12.5%"></i></span><strong>&lt;250 ms</strong></div>
+  </figure>
+  <p>I worked on reducing latency at both ends of the connection. On the Raspberry Pi, I focused on the CAN reader and telemetry sender. On the server, I worked on the FastAPI backend. As a team, we reduced packet sizes and changed the dashboard's graphing library. Together, those changes brought the delay below <strong>250 ms</strong>, less than half our 500 ms limit.</p>
+  <h3>Tracking down dropped connections</h3>
+  <p>I helped the team track down intermittent disconnects during testing. Once we confirmed that LTE and the Pi's network connection were stable, we traced the problem to how the sender handled a dropped WebSocket connection.</p>
+  <p>I wrote the <strong>C++ reconnect logic</strong> for the Raspberry Pi running embedded Linux. If a send fails, the packet stays at the front of the queue for another attempt. After repeated failures, the sender restarts the WebSocket and tries to reconnect once per second for up to 10 seconds.</p>
+  <p>For the next revision, I'd send data over a local radio link to a trackside station and have that station forward it to the cloud. That would let the team keep monitoring the car locally during cellular outages.</p>
+</section>

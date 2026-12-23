@@ -1,41 +1,43 @@
 {
-  "number": "04",
-  "title": "BMS Software",
-  "summary": "Battery monitoring, fault handling, and persistent logging for the BYU Racing Formula SAE battery pack.",
+  "number": "01",
+  "title": "BYU Racing BMS firmware",
+  "summary": "I led firmware development for BYU Racing's custom battery management system (BMS). I designed the FreeRTOS architecture and wrote the flash memory manager.",
   "area": "Embedded software",
   "platform": "STM32G474RE / FreeRTOS",
-  "focus": "Firmware architecture / Flash logging",
+  "focus": "C / C++",
   "status": "In development",
   "repositories": [
     {
-      "label": "BMS firmware",
+      "label": "View firmware on GitHub",
       "url": "https://github.com/BYU-Racing/BMS_2027"
     }
   ],
-  "overview": "The battery management system monitors nine battery modules from one STM32G474RE master board. An 8 MB external NOR flash stores timestamped voltage and temperature extrema and peak current.",
-  "contributions": [
-    "Led firmware development for BYU Racing's battery management system.",
-    "Designed the FreeRTOS software architecture, separating device drivers from pack control, safety logic, and CAN communication.",
-    "Wrote the external flash memory manager to store 32-byte battery records and persist the next write address across startups."
-  ],
-  "diagram": {
-    "src": "/images/bms-software/board-interfaces.svg",
-    "alt": "The STM32G474RE master connects to external NOR flash and an LTC6820 transceiver. An isoSPI daisy chain connects nine LTC6811-1 chips, one per battery module."
-  },
-  "system_notes": "One STM32G474RE master board serves all nine battery modules. Each 12S4P module has one LTC6811-1 monitor. The master communicates with the nine-chip daisy chain through an LTC6820 isoSPI transceiver.",
-  "components": [
-    "STM32G474RE master running FreeRTOS and communicating with the vehicle over CAN.",
-    "LTC6820 transceiver and nine LTC6811-1 monitors for the 108S4P pack.",
-    "SST26VF064B NOR flash for persistent battery records."
-  ],
+  "overview": "BYU Racing gave my teammates and I two months to get working software on a custom BMS for our Formula SAE car. One STM32 had to monitor 108 cell groups across nine modules, detect faults, and communicate with the rest of the car over CAN.",
   "hero": {
-    "src": "/images/bms-software/pinout.png",
-    "alt": "STM32G474RE master-board MCU pinout showing CAN, SPI and Quad-SPI peripheral assignments.",
-    "caption": "STM32G474RE pin assignments on the BMS master board.",
-    "width": 928,
-    "height": 918
+    "src": "/images/bms-software/sitl-pack.png",
+    "alt": "SITL pack monitor showing module 5 at 75 °C, the BMS in Fault, and the shutdown circuit open.",
+    "caption": "Software-in-the-loop (SITL) test. Module 5 triggered a shutdown at 75 °C.",
+    "width": 2400,
+    "height": 1624
   },
-  "images": [],
-  "next_project": "/projects/inverter.html",
-  "role": "BMS software lead"
+  "next_project": "/projects/racing-telemetry.html",
+  "role": "Firmware lead",
+  "hidden_sections": [
+    "system",
+    "components"
+  ],
+  "story_links": [
+    {
+      "id": "contributions",
+      "label": "02 / Firmware leadership"
+    },
+    {
+      "id": "flash",
+      "label": "03 / Persistent logging"
+    },
+    {
+      "id": "sitl",
+      "label": "04 / SITL results"
+    }
+  ]
 }

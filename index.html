@@ -42,25 +42,25 @@
       </div>
       <p class="sr-only" id="filter-status" role="status"></p>
       <div class="project-grid">
-        <article class="project-card featured" data-category="telemetry embedded">
-          <div class="project-visual flow-visual telemetry-visual"><img src="images/racing-telemetry/system-flow.svg" alt="BYU Racing: CAN and GPS to Raspberry Pi, LTE to FastAPI, React live dashboard and PostgreSQL analysis." loading="lazy" width="600" height="330"></div>
-          <div class="project-content"><p class="eyebrow">01 / TELEMETRY &amp; DATA</p><h3><a href="projects/racing-telemetry.html">BYU Racing live telemetry<span aria-hidden="true">↗</span></a></h3><p>CAN and GPS telemetry from a Formula SAE car, streamed over LTE to a FastAPI backend for live visualization and saved-data analysis.</p><ul class="tags" aria-label="Technologies"><li>Raspberry Pi</li><li>FastAPI</li><li>React</li><li>PostgreSQL</li></ul><a class="project-link" href="projects/racing-telemetry.html">Explore project <span aria-hidden="true">→</span></a></div>
+        <article class="project-card featured" data-category="embedded">
+          <div class="project-visual flow-visual"><img src="images/bms-software/sitl-pack.png" alt="BMS simulation showing an overtemperature fault in module 5." loading="lazy" width="2400" height="1624"></div>
+          <div class="project-content"><p class="eyebrow">01 / EMBEDDED SOFTWARE</p><h3><a href="projects/bms-software.html">BYU Racing BMS firmware<span aria-hidden="true">&#8599;</span></a></h3><p>Led firmware development for a nine-module battery pack. In simulation, the flash logger rejected 50 blocked writes and recovered its position after restart.</p><ul class="tags" aria-label="Technologies"><li>STM32G474</li><li>FreeRTOS</li><li>isoSPI</li><li>CAN</li></ul><a class="project-link" href="projects/bms-software.html">Explore project <span aria-hidden="true">&#8594;</span></a></div>
         </article>
         <article class="project-card" data-category="telemetry embedded">
-          <div class="project-visual flow-visual radio-visual"><img src="images/airmo-drone-telemetry/system-flow.svg" alt="AIRMO: methane data enters a UAV, crosses an RF telemetry link, and appears on a ground-station display." loading="lazy" width="600" height="330"></div>
-          <div class="project-content"><p class="eyebrow">02 / DATA ACQUISITION</p><h3><a href="projects/airmo-drone-telemetry.html">AIRMO drone telemetry<span aria-hidden="true">↗</span></a></h3><p>Methane measurements received by a UAV, sent over an RF telemetry link, and displayed at a ground station.</p><ul class="tags" aria-label="Areas"><li>Methane data</li><li>RF telemetry</li><li>Ground station</li></ul><a class="project-link" href="projects/airmo-drone-telemetry.html">Explore project <span aria-hidden="true">→</span></a></div>
+          <div class="project-visual flow-visual telemetry-visual"><img src="images/racing-telemetry/ava.png" alt="AVA-02 Advanced Vehicle Analytics title above a rendering of the BYU Racing Formula SAE car." loading="lazy" width="522" height="475"></div>
+          <div class="project-content"><p class="eyebrow">02 / TELEMETRY &amp; DATA</p><h3><a href="projects/racing-telemetry.html">BYU Racing live telemetry<span aria-hidden="true">↗</span></a></h3><p>Wrote the Raspberry Pi CAN reader and telemetry sender in C++ and built the FastAPI backend. Our team reduced CAN-to-display latency from about 2 seconds to under 250 ms.</p><ul class="tags" aria-label="Technologies"><li>Raspberry Pi</li><li>FastAPI</li><li>React</li><li>PostgreSQL</li></ul><a class="project-link" href="projects/racing-telemetry.html">Explore project <span aria-hidden="true">→</span></a></div>
         </article>
         <article class="project-card" data-category="embedded">
           <div class="project-visual control-visual" aria-hidden="true"><div class="visual-top"><span>FLIGHT CONTROL / FEEDBACK LOOP</span><span>03</span></div><div class="control-diagram"><span>INPUT</span><i>→</i><strong>STM32F1</strong><i>→</i><span>CONTROL</span></div><div class="feedback-line">↖ &nbsp; &nbsp; BALANCE FEEDBACK &nbsp; &nbsp; ↙</div><div class="visual-bottom">SENSE → COMPUTE → ADJUST</div></div>
-          <div class="project-content"><p class="eyebrow">03 / FIRMWARE</p><h3><a href="projects/custom-drone-flight-control.html">Custom flight control<span aria-hidden="true">↗</span></a></h3><p>Flight control software for drone balancing and remote control, running on an STM32F1 microcontroller.</p><ul class="tags" aria-label="Technologies"><li>STM32F1</li><li>Firmware</li><li>Control systems</li></ul><a class="project-link" href="projects/custom-drone-flight-control.html">Explore project <span aria-hidden="true">→</span></a></div>
+          <div class="project-content"><p class="eyebrow">03 / FIRMWARE</p><h3><a href="projects/custom-drone-flight-control.html">Custom flight control<span aria-hidden="true">↗</span></a></h3><p>Built and flight-tested a quadcopter, tuned its PID controls, and reduced sample-to-sample accelerometer variation by 54% across three sensor recordings.</p><ul class="tags" aria-label="Technologies"><li>STM32F1</li><li>Firmware</li><li>Control systems</li></ul><a class="project-link" href="projects/custom-drone-flight-control.html">Explore project <span aria-hidden="true">→</span></a></div>
         </article>
-        <article class="project-card" data-category="embedded">
-          <div class="project-visual flow-visual"><img src="images/bms-software/pinout.png" alt="STM32G474RE pinout for the BMS master board." loading="lazy" width="928" height="918"></div>
-          <div class="project-content"><p class="eyebrow">04 / EMBEDDED SOFTWARE</p><h3><a href="projects/bms-software.html">BMS Software<span aria-hidden="true">&#8599;</span></a></h3><p>Led firmware development for BYU Racing's battery management system. Designed the software architecture and wrote the external flash memory manager.</p><ul class="tags" aria-label="Technologies"><li>STM32G474</li><li>FreeRTOS</li><li>isoSPI</li><li>CAN</li></ul><a class="project-link" href="projects/bms-software.html">Explore project <span aria-hidden="true">&#8594;</span></a></div>
+        <article class="project-card" data-category="telemetry embedded">
+          <div class="project-visual flow-visual radio-visual"><img src="images/airmo-drone-telemetry/system-flow.svg" alt="AIRMO: methane data enters a UAV, crosses an RF telemetry link, and appears on a ground-station display." loading="lazy" width="600" height="330"></div>
+          <div class="project-content"><p class="eyebrow">04 / DATA ACQUISITION</p><h3><a href="projects/airmo-drone-telemetry.html">AIRMO drone telemetry<span aria-hidden="true">↗</span></a></h3><p>Helped select and field-test a UAV radio link for methane monitoring. The team sustained 2 Hz telemetry and exceeded 1 km in line of sight.</p><ul class="tags" aria-label="Areas"><li>Methane data</li><li>RF telemetry</li><li>Ground station</li></ul><a class="project-link" href="projects/airmo-drone-telemetry.html">Explore project <span aria-hidden="true">→</span></a></div>
         </article>
         <article class="project-card" data-category="hardware">
-          <div class="project-visual flow-visual motor-visual"><img src="images/inverter/system-flow.svg" alt="Motor controller: STM32 control to a half-bridge board, motor, and resolver, with resolver feedback returning to the STM32." loading="lazy" width="600" height="330"></div>
-          <div class="project-content"><p class="eyebrow">05 / ELECTRONICS</p><h3><a href="projects/inverter.html">Electric motor controller<span aria-hidden="true">↗</span></a></h3><p>STM32 control through a custom half-bridge board to the motor, with resolver feedback closing the loop.</p><ul class="tags" aria-label="Areas"><li>STM32G474</li><li>Half-bridge PCB</li><li>Resolver feedback</li></ul><a class="project-link" href="projects/inverter.html">Explore project <span aria-hidden="true">→</span></a></div>
+          <div class="project-visual flow-visual motor-visual"><img src="images/inverter/half-bridge-pcb.png" alt="Custom half-bridge PCB layout showing high-voltage switching components, gate-drive circuitry, and PWM inputs." loading="lazy" width="1947" height="735"></div>
+          <div class="project-content"><p class="eyebrow">05 / ELECTRONICS</p><h3><a href="projects/inverter.html">Electric motor controller<span aria-hidden="true">↗</span></a></h3><p>Selected the STM32G474 and developed prototype firmware for six PWM outputs and DMA-based ADC sampling on BYU Racing&#39;s inverter project.</p><ul class="tags" aria-label="Areas"><li>STM32G474</li><li>Half-bridge PCB</li><li>Resolver feedback</li></ul><a class="project-link" href="projects/inverter.html">Explore project <span aria-hidden="true">→</span></a></div>
         </article>
       </div>
     </section>
@@ -70,11 +70,11 @@
         
 <!-- CLASS PROJECTS START -->
 <article class="project-card class-project-card">
-      <div class="class-project-visual"><img src="images/data-verification-validation/packet-display.png" alt="Telemetry Central Packeting terminal showing input data, a packet, its type, and a 32-bit packet length." loading="lazy" width="580" height="660"></div>
+      <div class="class-project-visual"><img src="images/data-verification-validation/vga-timing.png" alt="Vivado device view highlighting the FPGA registers that track horizontal pixel position." loading="lazy" width="1401" height="729"></div>
       <div class="project-content">
-        <p class="eyebrow">Class project</p>
-        <h3><a href="class-projects/data-verification-validation.html">Data verification &amp; validation<span aria-hidden="true">&#8599;</span></a></h3>
-        <p>Verifying weather data before sending it to a remote server.</p>
+        <p class="eyebrow">ECEn 320 / ECEn 427</p>
+        <h3><a href="class-projects/data-verification-validation.html">FPGA sensor validation and AXI4-Lite timer<span aria-hidden="true">&#8599;</span></a></h3>
+        <p>I designed FPGA logic to validate sensor data and built a programmable timer with an AXI4-Lite slave interface. I also wrote the Linux driver that controls the timer.</p>
         <a class="project-link" href="class-projects/data-verification-validation.html">Explore coursework <span aria-hidden="true">&#8594;</span></a>
       </div>
     </article>
@@ -83,7 +83,7 @@
       <div class="project-content">
         <p class="eyebrow">ECEn 340</p>
         <h3><a href="class-projects/ecen-340.html">Electronic Circuit Design<span aria-hidden="true">&#8599;</span></a></h3>
-        <p>Design and bench verification of a laser tag receiver and LED transmitter, from ngspice simulation and breadboard prototyping to a two-layer PCB.</p>
+        <p>Designed and tested a laser tag receiver and LED transmitter. The weakest received tone exceeded peak noise by 377 mV.</p>
         <a class="project-link" href="class-projects/ecen-340.html">Explore coursework <span aria-hidden="true">&#8594;</span></a>
       </div>
     </article>
