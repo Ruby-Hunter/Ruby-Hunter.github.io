@@ -53,6 +53,7 @@
         <a href="#contributions">02 / Firmware leadership</a>
         <a href="#flash">03 / Persistent logging</a>
         <a href="#sitl">04 / SITL results</a>
+        <a href="#bootloader">05 / Custom bootloader</a>
       </nav>
       <div class="document-sections">
         <section id="overview">
@@ -134,6 +135,14 @@ nextDataAddr = next_data_addr(curDataAddr);</code></pre>
     </tbody>
   </table>
   <p><a href="https://github.com/BYU-Racing/BMS_2027/blob/ava_branch/tests/sitl_sim/scenarios.cpp">View SITL test scenarios</a></p>
+</section>
+
+<section id="bootloader" class="course-artifact">
+  <p class="eyebrow">05 / CUSTOM BOOTLOADER</p>
+  <h2>Checking an update before replacing the firmware</h2>
+  <p>I designed the C++ bootloader to keep the running firmware intact while an update arrives over CAN. I reserved <strong>220 KiB in each of the STM32G474RE's two flash banks</strong>. Bank 1 holds the active application while Bank 2 stores the incoming image for verification.</p>
+  <p>On a NUCLEO-G474RE, I wrote a test payload and its 56-byte metadata record to separate pages in Bank 2. I verified the record with the STM32's hardware CRC unit, then used Mbed TLS to compute the SHA-256 hash of the payload directly from flash. Both checks passed.</p>
+  <p>Next, I plan to test CAN transfers and interrupt power during installation to verify that the bootloader can recover using the staged image.</p>
 </section>
 
         <div class="project-pagination">

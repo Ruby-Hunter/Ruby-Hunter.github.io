@@ -38,6 +38,10 @@
     {
       "id": "sitl",
       "label": "04 / SITL results"
+    },
+    {
+      "id": "bootloader",
+      "label": "05 / Custom bootloader"
     }
   ]
 }
